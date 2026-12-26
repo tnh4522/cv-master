@@ -26,6 +26,7 @@ import {
   Switch,
 } from '@/components/ui/primitives';
 import { FontPicker } from '@/components/controls/FontPicker';
+import { TemplatePicker } from '@/components/controls/TemplatePicker';
 import { toast } from '@/components/ui/toast';
 import { TranslateCvDialog } from '@/components/modals/TranslateCvDialog';
 import { CONFIG, resolveMargins } from '@/lib/utils';
@@ -57,6 +58,11 @@ export function ControlsSheet({ open, onOpenChange }: ControlsSheetProps) {
 
   const { alignment } = resumeData.basics;
   const margins = resolveMargins(pdfSettings.margin);
+  const resolvedItemSpacing =
+    typeof pdfSettings.itemSpacing === 'number' &&
+    !Number.isNaN(pdfSettings.itemSpacing)
+      ? pdfSettings.itemSpacing
+      : CONFIG.ITEMSPACING.INITIAL;
 
   return (
     <>
@@ -92,9 +98,22 @@ export function ControlsSheet({ open, onOpenChange }: ControlsSheetProps) {
           <ScrollArea className="flex-1 px-6 py-4">
             <Accordion
               type="multiple"
-              defaultValue={['language', 'layout', 'sections', 'typography', 'page']}
+              defaultValue={['template', 'language', 'layout', 'sections', 'typography', 'page']}
               className="w-full"
             >
+              {/* CV Template Selection */}
+              <AccordionItem value="template">
+                <AccordionTrigger className="text-sm font-semibold">
+                  {t('controls.cvTemplate')}
+                </AccordionTrigger>
+                <AccordionContent className="space-y-2.5 pt-2">
+                  <p className="text-[11px] leading-relaxed text-muted-foreground">
+                    {t('controls.cvTemplateDesc')}
+                  </p>
+                  <TemplatePicker />
+                </AccordionContent>
+              </AccordionItem>
+
               {/* 0. CV & AI Language */}
               <AccordionItem value="language">
                 <AccordionTrigger className="text-sm font-semibold">
@@ -336,12 +355,34 @@ export function ControlsSheet({ open, onOpenChange }: ControlsSheetProps) {
                     </span>
                   </div>
                   <Slider
+                    aria-label={t('controls.verticalSpacing')}
                     min={1}
                     max={10}
                     step={1}
                     value={[pdfSettings.verticalSpacing]}
                     onValueChange={([val]) =>
                       updatePdfSettings({ verticalSpacing: val })
+                    }
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs">
+                    <Label className="text-xs">
+                      {t('controls.itemSpacing')}
+                    </Label>
+                    <span className="text-muted-foreground">
+                      {resolvedItemSpacing}px
+                    </span>
+                  </div>
+                  <Slider
+                    aria-label={t('controls.itemSpacing')}
+                    min={CONFIG.ITEMSPACING.MIN}
+                    max={CONFIG.ITEMSPACING.MAX}
+                    step={CONFIG.ITEMSPACING.STEP}
+                    value={[resolvedItemSpacing]}
+                    onValueChange={([val]) =>
+                      updatePdfSettings({ itemSpacing: val })
                     }
                   />
                 </div>

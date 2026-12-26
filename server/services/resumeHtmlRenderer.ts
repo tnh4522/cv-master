@@ -1,6 +1,8 @@
 import { resolveServerMargins } from '../schemas/pdfSchema';
+import { renderAcademicSerifSheetFragment } from './academicSerifHtmlRenderer';
 import {
   normalizeResumeHtmlForPdf,
+  resolveServerHeadingLineHeight,
   stripExecutableHtmlTags,
 } from './htmlNormalizer';
 
@@ -95,7 +97,6 @@ export function renderResumeDataToHtml({
   const sectionTitles = resumeData.sectionTitles || {};
   const mergedSettings = {
     fontSize: 14,
-    fontFamily: 'Work Sans',
     lineHeight: 5,
     verticalSpacing: 3,
     skillsLayout: 'inline',
@@ -116,16 +117,56 @@ export function renderResumeDataToHtml({
   );
 
   const fontSize = Number(mergedSettings.fontSize) || 14;
-  const fontFamily = String(mergedSettings.fontFamily || 'Work Sans');
+  const activeTemplate =
+    mergedSettings.template === 'academic-serif'
+      ? 'academic-serif'
+      : 'standard';
+  const fontFamily = String(
+    mergedSettings.fontFamily ||
+      (activeTemplate === 'academic-serif' ? 'Tinos' : 'Work Sans')
+  );
   const rawLineHeight = Number(mergedSettings.lineHeight);
   const safeLineHeight =
     !Number.isNaN(rawLineHeight) && rawLineHeight > 0 ? rawLineHeight : 5;
   const lineHeightStyle = `${safeLineHeight * 0.25}rem`;
   const verticalSpacing = Number(mergedSettings.verticalSpacing ?? 3);
   const sectionGapPx = (verticalSpacing + 2) * 4;
+  const rawItemSpacing = Number(mergedSettings.itemSpacing);
+  const itemGapPx =
+    mergedSettings.itemSpacing !== undefined &&
+    mergedSettings.itemSpacing !== null &&
+    !Number.isNaN(rawItemSpacing)
+      ? Math.min(40, Math.max(0, rawItemSpacing))
+      : 8;
   const skillsLayout = mergedSettings.skillsLayout || 'inline';
   const margins = resolveServerMargins(mergedSettings.margin);
   const headingStyle = `font-size: ${fontSize + 4}px;`;
+
+  if (activeTemplate === 'academic-serif') {
+    const sheetFragment = renderAcademicSerifSheetFragment({
+      resumeData,
+      sectionOrder,
+      hiddenItemIds,
+      hiddenSections,
+      margins,
+      fontSize,
+      fontFamily,
+      lineHeightStyle,
+      verticalSpacing,
+      sectionGapPx,
+      itemGapPx,
+      skillsLayout,
+    });
+
+    return normalizeResumeHtmlForPdf(sheetFragment, {
+      margins,
+      fontFamily,
+      title:
+        title ||
+        [basics.name, basics.title].filter(Boolean).join(' - ') ||
+        'CV',
+    });
+  }
 
   const alignment = basics.alignment || 'start';
   const alignmentJustifyClass =
@@ -228,7 +269,7 @@ export function renderResumeDataToHtml({
       if (items.length === 0) return '';
       return `<div class="w-full"><h3 class="mb-1 border-b border-neutral-400 font-bold text-neutral-900" style="${headingStyle}">${escapeHtml(
         sectionTitles.experience || 'Experience'
-      )}</h3><div class="space-y-2.5">${items
+      )}</h3><div data-section-items="experience" class="flex flex-col" style="row-gap: ${itemGapPx}px;">${items
         .map(
           (item: any) => `<div data-resume-entry="true" class="space-y-0.5">
             <div class="flex items-baseline justify-between gap-2">
@@ -290,7 +331,7 @@ export function renderResumeDataToHtml({
       if (items.length === 0) return '';
       return `<div class="w-full"><h3 class="mb-1 border-b border-neutral-400 font-bold text-neutral-900" style="${headingStyle}">${escapeHtml(
         sectionTitles.projects || 'Projects'
-      )}</h3><div class="space-y-2.5">${items
+      )}</h3><div data-section-items="projects" class="flex flex-col" style="row-gap: ${itemGapPx}px;">${items
         .map(
           (item: any) => `<div data-resume-entry="true" class="space-y-0.5">
             <div class="flex items-baseline justify-between gap-2">
@@ -338,7 +379,7 @@ export function renderResumeDataToHtml({
       if (items.length === 0) return '';
       return `<div class="w-full"><h3 class="mb-1 border-b border-neutral-400 font-bold text-neutral-900" style="${headingStyle}">${escapeHtml(
         sectionTitles.education || 'Education'
-      )}</h3><div class="space-y-2">${items
+      )}</h3><div data-section-items="education" class="flex flex-col" style="row-gap: ${itemGapPx}px;">${items
         .map(
           (item: any) => `<div data-resume-entry="true" class="space-y-0.5">
             <div class="flex items-baseline justify-between gap-2">
@@ -381,14 +422,14 @@ export function renderResumeDataToHtml({
       if (items.length === 0) return '';
       const skillsLayoutClass =
         skillsLayout === 'grid-col'
-          ? 'grid grid-cols-2 gap-x-6 gap-y-1.5'
+          ? 'grid grid-cols-2 gap-x-6'
           : skillsLayout === 'grid-row'
-          ? 'grid grid-cols-1 gap-y-1.5'
-          : 'flex flex-wrap gap-x-6 gap-y-1.5';
+          ? 'grid grid-cols-1'
+          : 'flex flex-wrap gap-x-6';
       const defaultHeading = key === 'skills' ? 'Skills' : 'Soft Skills';
       return `<div class="w-full"><h3 class="mb-1 border-b border-neutral-400 font-bold text-neutral-900" style="${headingStyle}">${escapeHtml(
         sectionTitles[key] || defaultHeading
-      )}</h3><div class="${skillsLayoutClass}">${items
+      )}</h3><div data-section-items="${key}" class="${skillsLayoutClass}" style="row-gap: ${itemGapPx}px;">${items
         .map(
           (item: any) => `<div data-resume-entry="true" class="w-full text-neutral-800" style="line-height: ${lineHeightStyle};">
             ${
@@ -411,7 +452,7 @@ export function renderResumeDataToHtml({
       if (items.length === 0) return '';
       return `<div class="w-full"><h3 class="mb-1 border-b border-neutral-400 font-bold text-neutral-900" style="${headingStyle}">${escapeHtml(
         sectionTitles.languages || 'Languages'
-      )}</h3><div class="flex flex-wrap gap-x-6 gap-y-1">${items
+      )}</h3><div data-section-items="languages" class="flex flex-wrap gap-x-6" style="row-gap: ${itemGapPx}px;">${items
         .map((item: any) => {
           const details = [item.level, item.certificate, item.score]
             .filter(Boolean)
@@ -427,10 +468,68 @@ export function renderResumeDataToHtml({
         .join('')}</div></div>`;
     }
 
+    if (key === 'research') {
+      const items = (resumeData.research || []).filter(
+        (i: any) => !hiddenItemIds.has(i.id)
+      );
+      if (items.length === 0) return '';
+      return `<div class="w-full"><h3 class="mb-1 border-b border-neutral-400 font-bold text-neutral-900" style="${headingStyle}">${escapeHtml(
+        sectionTitles.research || 'Research'
+      )}</h3><div data-section-items="research" class="flex flex-col" style="row-gap: ${itemGapPx}px;">${items
+        .map(
+          (item: any) => `<div data-resume-entry="true" class="space-y-0.5">
+            <div class="flex items-baseline justify-between gap-2">
+              <div class="font-semibold text-neutral-900">${
+                item.website
+                  ? `<a href="${escapeHtml(
+                      normalizeUrlHref(item.website)
+                    )}" target="_blank" rel="noreferrer" class="underline decoration-neutral-400 underline-offset-2">${escapeHtml(
+                      item.name
+                    )}</a>`
+                  : `<span>${escapeHtml(item.name)}</span>`
+              }</div>
+              ${
+                item.date
+                  ? `<span class="shrink-0 whitespace-nowrap text-neutral-700">${escapeHtml(
+                      item.date
+                    )}</span>`
+                  : ''
+              }
+            </div>
+            ${
+              item.publisher || item.description
+                ? `<div class="text-neutral-700">${escapeHtml(
+                    item.publisher || item.description
+                  )}</div>`
+                : ''
+            }
+            ${
+              item.role
+                ? `<div class="italic text-neutral-800">${escapeHtml(item.role)}</div>`
+                : ''
+            }
+            ${
+              !isEmptyRichText(item.summary)
+                ? `<div class="preview pt-0.5 text-neutral-800" style="line-height: ${lineHeightStyle};">${sanitizeRichText(
+                    item.summary
+                  )}</div>`
+                : ''
+            }
+            ${
+              item.keywords && item.keywords.length > 0
+                ? `<p class="text-neutral-700" style="line-height: ${lineHeightStyle};"><span class="font-semibold">Research Topics: </span>${escapeHtml(
+                    item.keywords.join(', ')
+                  )}</p>`
+                : ''
+            }
+          </div>`
+        )
+        .join('')}</div></div>`;
+    }
+
     if (
       key === 'certifications' ||
       key === 'awards' ||
-      key === 'research' ||
       key === 'volunteering' ||
       key === 'interests'
     ) {
@@ -441,7 +540,7 @@ export function renderResumeDataToHtml({
       const defaultHeading = key.charAt(0).toUpperCase() + key.slice(1);
       return `<div class="w-full"><h3 class="mb-1 border-b border-neutral-400 font-bold text-neutral-900" style="${headingStyle}">${escapeHtml(
         sectionTitles[key] || defaultHeading
-      )}</h3><div class="space-y-2">${items
+      )}</h3><div data-section-items="${key}" class="flex flex-col" style="row-gap: ${itemGapPx}px;">${items
         .map(
           (item: any) => `<div data-resume-entry="true" class="space-y-0.5">
             <div class="flex items-baseline justify-between gap-2">
@@ -504,7 +603,10 @@ export function renderResumeDataToHtml({
             basics.name
               ? `<h1 class="font-bold tracking-tight text-neutral-900" style="font-size: ${
                   fontSize + 10
-                }px; line-height: ${lineHeightStyle};">${escapeHtml(
+                }px; line-height: ${resolveServerHeadingLineHeight(
+                  fontSize + 10,
+                  lineHeightStyle
+                )};">${escapeHtml(
                   basics.name
                 )}</h1>`
               : ''
@@ -513,7 +615,10 @@ export function renderResumeDataToHtml({
             basics.title
               ? `<p class="font-medium text-neutral-700" style="font-size: ${
                   fontSize + 2
-                }px; line-height: ${lineHeightStyle};">${escapeHtml(
+                }px; line-height: ${resolveServerHeadingLineHeight(
+                  fontSize + 2,
+                  lineHeightStyle
+                )};${basics.name ? ' margin-top: 2px;' : ''}">${escapeHtml(
                   basics.title
                 )}</p>`
               : ''

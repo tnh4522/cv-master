@@ -15,6 +15,29 @@ export function buildServerGoogleFontUrl(
   return `https://fonts.googleapis.com/css2?family=${encodedFamily}:wght@${weightSpec}&display=swap`;
 }
 
+const SERVER_NON_ITALIC_FONTS = new Set([
+  'Oswald',
+  'Bebas Neue',
+  'Abril Fatface',
+  'Syne',
+  'Outfit',
+  'Inconsolata',
+  'Caveat',
+  'Dancing Script',
+  'Pacifico',
+  'Satisfy',
+  'Kalam',
+  'Patrick Hand',
+]);
+
+export function buildServerGoogleFontItalicUrl(fontFamily: string): string | null {
+  if (!fontFamily || SERVER_NON_ITALIC_FONTS.has(fontFamily)) {
+    return null;
+  }
+  const encodedFamily = encodeURIComponent(fontFamily);
+  return `https://fonts.googleapis.com/css2?family=${encodedFamily}:ital,wght@1,400;1,700&display=swap`;
+}
+
 /**
  * Sanitizes a filename for PDF download and Content-Disposition headers.
  */
@@ -147,9 +170,11 @@ export function buildStandardA4PrintCss(
     .gap-4 { gap: 1rem; }
     .gap-x-3 { column-gap: 0.75rem; }
     .gap-x-6 { column-gap: 1.5rem; }
+    .gap-y-0\\.5 { row-gap: 0.125rem; }
     .gap-y-1 { row-gap: 0.25rem; }
     .gap-y-1\\.5 { row-gap: 0.375rem; }
     .space-y-0\\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
     .space-y-1\\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
     .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
     .space-y-2\\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
@@ -157,24 +182,35 @@ export function buildStandardA4PrintCss(
     .h-3\\.5 { height: 0.875rem; }
     .w-3\\.5 { width: 0.875rem; }
     .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\\.5 { margin-bottom: 0.375rem; }
     .ml-1\\.5 { margin-left: 0.375rem; }
+    .mx-1\\.5 { margin-left: 0.375rem; margin-right: 0.375rem; }
     .pt-0\\.5 { padding-top: 0.125rem; }
+    .pb-0\\.5 { padding-bottom: 0.125rem; }
     .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+    .border-black { border-color: #000000; }
+    .border-neutral-900 { border-color: #171717; }
     .border-neutral-400 { border-color: #a3a3a3; }
     .bg-white { background-color: #ffffff; }
+    .text-black { color: #000000; }
+    .text-neutral-950 { color: #0a0a0a; }
     .text-neutral-900 { color: #171717; }
     .text-neutral-800 { color: #262626; }
     .text-neutral-700 { color: #404040; }
     .text-neutral-600 { color: #525252; }
+    .text-neutral-500 { color: #737373; }
     .font-bold { font-weight: 700; }
     .font-semibold { font-weight: 600; }
     .font-medium { font-weight: 500; }
     .font-normal { font-weight: 400; }
     .italic { font-style: italic; }
+    .uppercase { text-transform: uppercase; }
     .underline { text-decoration-line: underline; }
+    .no-underline { text-decoration-line: none; }
     .decoration-neutral-400 { text-decoration-color: #a3a3a3; }
     .underline-offset-2 { text-underline-offset: 2px; }
     .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
     .whitespace-nowrap { white-space: nowrap; }
     .object-cover { object-fit: cover; }
     .text-left { text-align: left; }
@@ -194,6 +230,13 @@ export function buildStandardA4PrintCss(
     .preview a, a {
       color: inherit;
       text-decoration-line: underline;
+    }
+    .template-academic-serif .preview ul,
+    .template-academic-serif .preview ol {
+      padding-left: 1.35rem;
+    }
+    .template-academic-serif a.no-underline {
+      text-decoration-line: none;
     }
     /* High-quality A4 print pagination rules */
     h1, h2, h3, h4, header {
@@ -236,6 +279,10 @@ export function normalizeResumeHtmlForPdf(
     '600',
     '700',
   ]);
+  const italicUrl = buildServerGoogleFontItalicUrl(effectiveFont);
+  const italicLinkTag = italicUrl
+    ? `\n<link rel="stylesheet" href="${italicUrl}" />`
+    : '';
   const normCss = buildStandardA4PrintCss(margins, effectiveFont);
 
   const hasFullDocument =
@@ -247,7 +294,7 @@ export function normalizeResumeHtmlForPdf(
     const injectedHeadBlock = `${
       hasFontLink
         ? ''
-        : `<link rel="preconnect" href="https://fonts.googleapis.com" />\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n<link rel="stylesheet" href="${fontUrl}" />\n`
+        : `<link rel="preconnect" href="https://fonts.googleapis.com" />\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n<link rel="stylesheet" href="${fontUrl}" />${italicLinkTag}\n`
     }<style id="cv-master-pdf-norm">${normCss}</style>`;
 
     if (/<\/head>/i.test(doc)) {
@@ -275,11 +322,25 @@ export function normalizeResumeHtmlForPdf(
   <title>${title.replace(/[<>&"]/g, '')}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="${fontUrl}" />
+  <link rel="stylesheet" href="${fontUrl}" />${italicLinkTag}
   <style id="cv-master-pdf-norm">${normCss}</style>
 </head>
 <body>
   ${wrappedBody}
 </body>
 </html>`;
+}
+
+/**
+ * Ensures display headings (h1/title) keep at least 1.25x line-height when body
+ * line-height defaults to 1.25rem so uppercase letters and diacritics do not clip.
+ */
+export function resolveServerHeadingLineHeight(
+  headingFontSizePx: number,
+  bodyLineHeightStyle: string
+): string {
+  const remMatch = bodyLineHeightStyle.trim().match(/^([\d.]+)rem$/i);
+  const bodyPx = remMatch ? parseFloat(remMatch[1]) * 16 : 20;
+  const minHeadingPx = Math.round(headingFontSizePx * 1.25);
+  return `${Math.max(bodyPx, minHeadingPx)}px`;
 }

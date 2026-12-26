@@ -155,6 +155,19 @@ svg.animate-dash circle {
   text-decoration-line: underline;
 }
 
+.template-academic-serif .preview ul,
+.template-academic-serif .preview ol {
+  padding-left: 1.35rem;
+}
+
+.template-academic-serif a.no-underline {
+  text-decoration-line: none;
+}
+
+.template-academic-serif a.no-underline:hover {
+  text-decoration-line: underline;
+}
+
 .tiptap {
   max-height: 15rem;
   min-height: 7rem;

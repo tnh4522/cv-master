@@ -24,6 +24,8 @@ const FALLBACK_GOOGLE_FONTS: Record<Exclude<FontCategory, "ATS-Friendly">, FontI
     { family: "Fira Sans", category: "sans-serif" },
   ],
   serif: [
+    { family: "Tinos", category: "serif" },
+    { family: "Noto Serif", category: "serif" },
     { family: "Merriweather", category: "serif" },
     { family: "Playfair Display", category: "serif" },
     { family: "Lora", category: "serif" },
@@ -75,17 +77,52 @@ export function buildGoogleFontUrl(
   return `https://fonts.googleapis.com/css2?family=${encodedFamily}:wght@${weightSpec}&display=swap`;
 }
 
+const NON_ITALIC_FONT_FAMILIES = new Set([
+  "Oswald",
+  "Bebas Neue",
+  "Abril Fatface",
+  "Syne",
+  "Outfit",
+  "Inconsolata",
+  "Caveat",
+  "Dancing Script",
+  "Pacifico",
+  "Satisfy",
+  "Kalam",
+  "Patrick Hand",
+]);
+
+export function supportsItalicFont(fontFamily: string): boolean {
+  return Boolean(fontFamily) && !NON_ITALIC_FONT_FAMILIES.has(fontFamily);
+}
+
+export function buildGoogleFontItalicUrl(fontFamily: string): string {
+  const encodedFamily = encodeURIComponent(fontFamily);
+  return `https://fonts.googleapis.com/css2?family=${encodedFamily}:ital,wght@1,400;1,700&display=swap`;
+}
+
 export function loadFontStylesheet(
   fontFamily: string,
   weights: string[] = ["400", "500", "600", "700"]
 ): void {
   if (typeof document === "undefined" || !fontFamily) return;
   const href = buildGoogleFontUrl(fontFamily, weights);
-  if (document.querySelector(`link[href="${href}"]`)) return;
-  const link = document.createElement("link");
-  link.rel = "stylesheet";
-  link.href = href;
-  document.head.appendChild(link);
+  if (!document.querySelector(`link[href="${href}"]`)) {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.appendChild(link);
+  }
+
+  if (supportsItalicFont(fontFamily)) {
+    const italicHref = buildGoogleFontItalicUrl(fontFamily);
+    if (!document.querySelector(`link[href="${italicHref}"]`)) {
+      const italicLink = document.createElement("link");
+      italicLink.rel = "stylesheet";
+      italicLink.href = italicHref;
+      document.head.appendChild(italicLink);
+    }
+  }
 }
 
 export async function fetchGoogleFontsByCategory(

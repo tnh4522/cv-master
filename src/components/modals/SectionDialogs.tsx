@@ -74,6 +74,7 @@ const EMPLOYMENT_TYPES = [
   'Part-time',
   'Freelance',
   'Internship',
+  'Remote',
 ] as const;
 
 const LANGUAGE_LEVELS = [

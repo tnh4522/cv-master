@@ -18,6 +18,7 @@ export type ListSectionKey = Exclude<SectionKey, "summary">;
 
 export type AlignmentType = "start" | "center" | "end";
 export type SkillsLayoutType = "inline" | "grid-col" | "grid-row";
+export type CvTemplateId = "standard" | "academic-serif";
 
 export type CustomFieldIconName =
   | "email"
@@ -237,12 +238,14 @@ export interface MarginSetting {
 }
 
 export interface PdfSettings {
+  template?: CvTemplateId;
   fontSize: number;
   fontFamily: string;
   fontCategory: FontCategory;
   scale: number;
   lineHeight: number;
   verticalSpacing: number;
+  itemSpacing?: number;
   margin: MarginSetting;
   pageBreakLine: boolean;
   skillsLayout: SkillsLayoutType;

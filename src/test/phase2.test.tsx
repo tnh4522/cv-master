@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, beforeEach } from 'vitest';
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
 import {
   useResumeStore,
   usePdfSettingsStore,
@@ -23,6 +23,10 @@ import {
 } from '@/schemas/resumeSchemas';
 import { ResumeSheet } from '@/components/preview/ResumeSheet';
 import { App } from '@/App';
+import { LanguageProvider } from '@/context/LanguageContext';
+import { DialogProvider } from '@/context/DialogContext';
+import { SectionListEditor } from '@/components/editor/SectionListEditor';
+import { SectionDialogsHost } from '@/components/modals/SectionDialogs';
 
 describe('Phase 2 Core Implementation — Stores, Schemas, Editor & Preview', () => {
   beforeEach(() => {
@@ -94,12 +98,14 @@ describe('Phase 2 Core Implementation — Stores, Schemas, Editor & Preview', ()
       fontSize: 16,
       fontFamily: 'Inter',
       skillsLayout: 'grid-col',
+      itemSpacing: 14,
     });
 
     const saved = JSON.parse(localStorage.getItem('pdfSetting') || '{}');
     expect(saved.fontSize).toBe(16);
     expect(saved.fontFamily).toBe('Inter');
     expect(saved.skillsLayout).toBe('grid-col');
+    expect(saved.itemSpacing).toBe(14);
   });
 
   it('validates all 8 section schemas, basicsFormSchema, aiReviewInputSchema, and cvMasterJsonSchema', () => {
@@ -282,10 +288,14 @@ describe('Phase 2 Core Implementation — Stores, Schemas, Editor & Preview', ()
     const sheetEl = container.querySelector('[data-testid="resume-sheet"]') as HTMLElement;
     const headerEl = container.querySelector('[data-testid="personal-info-header"]') as HTMLElement;
     const contactsEl = container.querySelector('[data-testid="personal-info-contacts"]') as HTMLElement;
+    const nameEl = headerEl.querySelector('h1') as HTMLElement;
+    const titleEl = headerEl.querySelector('p') as HTMLElement;
 
     expect(sheetEl.style.lineHeight).toBe('1.25rem'); // default lineHeight = 5 (5 * 0.25rem = 1.25rem)
     expect(headerEl.style.lineHeight).toBe('1.25rem');
     expect(contactsEl.style.lineHeight).toBe('1.25rem');
+    expect(nameEl.style.lineHeight).toBe('30px'); // 24px * 1.25 so h1 never clips at 1.25rem
+    expect(titleEl.style.marginTop).toBe('2px');
 
     // Update lineHeight to 8 (2.00rem)
     act(() => {
@@ -295,6 +305,7 @@ describe('Phase 2 Core Implementation — Stores, Schemas, Editor & Preview', ()
     expect(sheetEl.style.lineHeight).toBe('2rem');
     expect(headerEl.style.lineHeight).toBe('2rem');
     expect(contactsEl.style.lineHeight).toBe('2rem');
+    expect(nameEl.style.lineHeight).toBe('32px');
 
     // Reset back to default
     act(() => {
@@ -304,6 +315,7 @@ describe('Phase 2 Core Implementation — Stores, Schemas, Editor & Preview', ()
     expect(sheetEl.style.lineHeight).toBe('1.25rem');
     expect(headerEl.style.lineHeight).toBe('1.25rem');
     expect(contactsEl.style.lineHeight).toBe('1.25rem');
+    expect(nameEl.style.lineHeight).toBe('30px');
   });
 
   it('supports hiding an entire section and omits it from ResumeSheet preview', () => {
@@ -338,27 +350,27 @@ describe('Phase 2 Core Implementation — Stores, Schemas, Editor & Preview', ()
   it('prevents duplicate date of birth display by removing legacy DOB customFields and migrating when needed', () => {
     const store = useResumeStore.getState();
 
-    // Case 1: Both dateOfBirth and legacy "Ngày sinh" custom field exist
+    // Case 1: Both dateOfBirth and a legacy localized DOB custom field exist
     act(() => {
       store.setResumeData({
         ...store.resumeData,
         basics: {
           ...store.resumeData.basics,
-          name: 'Trần Ngọc Huy',
-          dateOfBirth: { value: '04/05/2002', breakAfter: false },
+          name: 'Alex Morgan',
+          dateOfBirth: { value: '04/05/1998', breakAfter: false },
           customFields: [
             {
               id: 'cf-dob',
               name: 'Ngày sinh',
               iconName: 'link',
-              value: '04/05/2002',
+              value: '04/05/1998',
               breakAfter: false,
             },
             {
               id: 'cf-gh',
               name: 'GitHub',
               iconName: 'github',
-              value: 'https://github.com/tranhuy',
+              value: 'https://github.com/alexmorgan',
               breakAfter: false,
             },
           ],
@@ -368,13 +380,13 @@ describe('Phase 2 Core Implementation — Stores, Schemas, Editor & Preview', ()
 
     // Store should have cleaned up the duplicate DOB custom field while keeping non-DOB custom fields
     const cleanedBasics = useResumeStore.getState().resumeData.basics;
-    expect(cleanedBasics.dateOfBirth?.value).toBe('04/05/2002');
+    expect(cleanedBasics.dateOfBirth?.value).toBe('04/05/1998');
     expect(cleanedBasics.customFields).toHaveLength(1);
     expect(cleanedBasics.customFields[0].name).toBe('GitHub');
 
     const { rerender } = render(<ResumeSheet mode="preview" />);
-    // Date of birth should appear only once, and "Ngày sinh: 04/05/2002" line must not exist
-    expect(screen.getAllByText('04/05/2002')).toHaveLength(1);
+    // Date of birth should appear only once, and the legacy DOB custom field line must not exist
+    expect(screen.getAllByText('04/05/1998')).toHaveLength(1);
     expect(screen.queryByText(/Ngày sinh:/i)).not.toBeInTheDocument();
     expect(screen.getByText('GitHub')).toBeInTheDocument();
 
@@ -413,13 +425,13 @@ describe('Phase 2 Core Implementation — Stores, Schemas, Editor & Preview', ()
           ...s.resumeData,
           basics: {
             ...s.resumeData.basics,
-            dateOfBirth: { value: '04/05/2002', breakAfter: false },
+            dateOfBirth: { value: '04/05/1998', breakAfter: false },
             customFields: [
               {
                 id: 'cf-dob-direct',
-                name: 'Ngày sinh',
+                name: 'Birthday',
                 iconName: 'link',
-                value: '04/05/2002',
+                value: '04/05/1998',
                 breakAfter: false,
               },
             ],
@@ -429,7 +441,63 @@ describe('Phase 2 Core Implementation — Stores, Schemas, Editor & Preview', ()
     });
 
     rerender(<ResumeSheet mode="preview" />);
-    expect(screen.getAllByText('04/05/2002')).toHaveLength(1);
-    expect(screen.queryByText(/Ngày sinh:/i)).not.toBeInTheDocument();
+    expect(screen.getAllByText('04/05/1998')).toHaveLength(1);
+    expect(screen.queryByText(/Birthday:/i)).not.toBeInTheDocument();
+  });
+
+  it('includes Remote option in ExperienceDialog employment type select and saves it', async () => {
+    if (!Element.prototype.hasPointerCapture) {
+      Element.prototype.hasPointerCapture = () => false;
+    }
+    if (!Element.prototype.releasePointerCapture) {
+      Element.prototype.releasePointerCapture = () => {};
+    }
+    if (!Element.prototype.scrollIntoView) {
+      Element.prototype.scrollIntoView = () => {};
+    }
+
+    const { unmount } = render(
+      <LanguageProvider>
+        <DialogProvider>
+          <SectionListEditor sectionKey="experience" />
+          <SectionDialogsHost />
+        </DialogProvider>
+      </LanguageProvider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Add new item/i }));
+    expect(await screen.findByText('Add Work Experience')).toBeInTheDocument();
+
+    fireEvent.change(screen.getByPlaceholderText('Acme Corp'), {
+      target: { value: 'Remote Labs' },
+    });
+    fireEvent.change(screen.getByPlaceholderText('Senior Software Engineer'), {
+      target: { value: 'Frontend Engineer' },
+    });
+    fireEvent.change(screen.getByPlaceholderText('Jan 2022 - Present'), {
+      target: { value: '2025 - Present' },
+    });
+
+    const employmentTrigger = screen.getByRole('combobox', {
+      name: /Employment Type/i,
+    });
+    fireEvent.keyDown(employmentTrigger, { key: 'ArrowDown' });
+
+    const remoteOption = await screen.findByRole('option', { name: 'Remote' });
+    expect(remoteOption).toBeInTheDocument();
+    fireEvent.click(remoteOption);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Create' }));
+
+    await waitFor(() => {
+      const experiences = useResumeStore.getState().resumeData.experience;
+      expect(
+        experiences.some(
+          (exp) => exp.name === 'Remote Labs' && exp.employmentType === 'Remote'
+        )
+      ).toBe(true);
+    });
+
+    unmount();
   });
 });

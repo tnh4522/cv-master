@@ -12,10 +12,18 @@ import {
   Mouse,
   SplitSquareVertical,
   SlidersHorizontal,
+  LayoutTemplate,
 } from 'lucide-react';
-import { Button, Separator } from '@/components/ui/primitives';
+import {
+  Button,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Separator,
+} from '@/components/ui/primitives';
 import { ResumeSheet } from '@/components/preview/ResumeSheet';
 import { ControlsSheet } from '@/components/controls/ControlsSheet';
+import { TemplatePicker } from '@/components/controls/TemplatePicker';
 import { useLanguage } from '@/context/LanguageContext';
 import { usePdfSettingsStore } from '@/store/useResumeStore';
 import { useWindowSize } from '@/lib/utils';
@@ -34,6 +42,7 @@ function CanvasFloatingToolbar({
   const { zoomIn, zoomOut, resetTransform, centerView } = useControls();
   const { pdfSettings, updatePdfSettings } = usePdfSettingsStore();
   const { t } = useLanguage();
+  const [templateMenuOpen, setTemplateMenuOpen] = useState(false);
 
   return (
     <div className="absolute bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-full border border-border bg-background/95 px-2.5 py-1.5 shadow-lg backdrop-blur">
@@ -116,6 +125,32 @@ function CanvasFloatingToolbar({
       </Button>
 
       <Separator orientation="vertical" className="mx-1 h-4" />
+
+      <Popover open={templateMenuOpen} onOpenChange={setTemplateMenuOpen}>
+        <PopoverTrigger asChild>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            data-testid="canvas-templates-btn"
+            className="h-8 gap-1.5 rounded-full px-3 text-xs"
+          >
+            <LayoutTemplate className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">{t('canvas.templates')}</span>
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent side="top" align="center" sideOffset={10} className="w-80 p-3">
+          <div className="space-y-2.5">
+            <div className="space-y-0.5">
+              <p className="text-xs font-semibold">{t('controls.cvTemplate')}</p>
+              <p className="text-[11px] text-muted-foreground">
+                {t('controls.cvTemplateDesc')}
+              </p>
+            </div>
+            <TemplatePicker onSelect={() => setTemplateMenuOpen(false)} />
+          </div>
+        </PopoverContent>
+      </Popover>
 
       <Button
         type="button"

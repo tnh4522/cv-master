@@ -105,6 +105,12 @@ export const CONFIG = {
     INITIAL: 2,
     STEP: 1,
   },
+  ITEMSPACING: {
+    MIN: 0,
+    MAX: 24,
+    INITIAL: 8,
+    STEP: 1,
+  },
   MARGIN: {
     MIN: 0,
     MAX: 80,
@@ -179,6 +185,9 @@ export const ATS_FRIENDLY_FONTS: FontItem[] = [
   { family: "Lato", category: "sans-serif" },
   { family: "Work Sans", category: "sans-serif" },
   { family: "IBM Plex Serif", category: "serif" },
+  { family: "Tinos", category: "serif" },
+  { family: "Noto Serif", category: "serif" },
+  { family: "EB Garamond", category: "serif" },
   { family: "Merriweather", category: "serif" },
   { family: "Source Serif Pro", category: "serif" },
   { family: "Crimson Text", category: "serif" },

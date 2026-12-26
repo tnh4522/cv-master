@@ -280,6 +280,7 @@ export const translations = {
         'Part-time': 'Part-time',
         Freelance: 'Freelance',
         Internship: 'Internship',
+        Remote: 'Remote',
       },
       languageLevels: {
         Basic: 'Basic',
@@ -295,9 +296,16 @@ export const translations = {
       dialogDesc:
         'Automatically translate all resume sections between English and Vietnamese, and set the default response language for AI.',
       selectTargetLang: 'Select Target Language',
-      vietnamese: 'Tiếng Việt (Vietnamese)',
+      vietnamese: 'Vietnamese (Tiếng Việt)',
       english: 'English',
+      vietnameseSubtitle: 'Vietnamese',
+      englishSubtitle: 'English',
       syncUiLang: 'Sync interface language to match',
+      uiIndependenceDesc:
+        'System display language is completely independent and will not be changed when translating the CV. You can change UI language via the globe button in the header.',
+      aiRespondInVi: 'AI will translate & respond in Vietnamese',
+      aiRespondInEn: 'AI will translate & respond in English',
+      setLanguageOnly: 'Set CV & AI language only (no full translation)',
       translateBtn: 'Translate Entire CV with AI',
       translating: 'AI is translating your CV...',
       successTitle: 'CV Translated Successfully!',
@@ -311,7 +319,19 @@ export const translations = {
     },
     controls: {
       title: 'CV Controls & Styling',
-      description: 'Customize layout, section order, typography, and margins.',
+      description: 'Customize template, layout, section order, typography, and margins.',
+      cvTemplate: 'CV Template',
+      cvTemplateDesc: 'Choose a visual layout for your resume.',
+      templates: {
+        standard: {
+          name: 'Standard ATS',
+          description: 'Clean modern single-column layout with contact icons.',
+        },
+        'academic-serif': {
+          name: 'Classic Academic',
+          description: 'Centered uppercase serif header, bold rules & grouped info.',
+        },
+      },
       cvLanguage: 'CV & AI Language',
       cvLanguageDesc:
         'Language of your CV content and the default response language for all AI writing and review tools.',
@@ -336,6 +356,7 @@ export const translations = {
       fontSize: 'Font Size',
       lineHeight: 'Line Height',
       verticalSpacing: 'Section Vertical Spacing',
+      itemSpacing: 'Item Vertical Spacing',
       pageSetup: 'Page Setup & Margins',
       pageMargin: 'Page Margin',
       marginTop: 'Top Margin',
@@ -355,6 +376,7 @@ export const translations = {
       hidePageBreak: 'Hide Page Break Line',
       showPageBreak: 'Show Page Break Line',
       controls: 'Controls',
+      templates: 'Templates',
       pageStarts: 'Page {page} starts',
     },
     download: {
@@ -819,6 +841,7 @@ export const translations = {
         'Part-time': 'Bán thời gian (Part-time)',
         Freelance: 'Tự do (Freelance)',
         Internship: 'Thực tập (Internship)',
+        Remote: 'Làm việc từ xa (Remote)',
       },
       languageLevels: {
         Basic: 'Cơ bản (Basic)',
@@ -836,7 +859,14 @@ export const translations = {
       selectTargetLang: 'Chọn ngôn ngữ đích',
       vietnamese: 'Tiếng Việt (Vietnamese)',
       english: 'English (Tiếng Anh)',
+      vietnameseSubtitle: 'Tiếng Việt',
+      englishSubtitle: 'Tiếng Anh',
       syncUiLang: 'Đồng bộ ngôn ngữ giao diện hiển thị',
+      uiIndependenceDesc:
+        'Ngôn ngữ giao diện hệ thống (nút bấm, menu) hoàn toàn độc lập và không bị thay đổi khi dịch CV. Bạn có thể đổi giao diện ở nút 🌐 trên thanh tiêu đề.',
+      aiRespondInVi: 'AI sẽ dịch và phản hồi bằng Tiếng Việt',
+      aiRespondInEn: 'AI sẽ dịch và phản hồi bằng Tiếng Anh',
+      setLanguageOnly: 'Chỉ đổi ngôn ngữ CV & AI (không dịch đè nội dung)',
       translateBtn: 'Dịch toàn bộ CV bằng AI',
       translating: 'AI đang dịch toàn bộ nội dung CV...',
       successTitle: 'Đã dịch toàn bộ CV thành công!',
@@ -850,7 +880,19 @@ export const translations = {
     },
     controls: {
       title: 'Tùy chỉnh bố cục & Giao diện CV',
-      description: 'Tùy chỉnh bố cục, thứ tự các mục, phông chữ và căn lề trang.',
+      description: 'Tùy chỉnh mẫu CV, bố cục, thứ tự các mục, phông chữ và căn lề.',
+      cvTemplate: 'Mẫu CV (Template)',
+      cvTemplateDesc: 'Chọn phong cách trình bày cho CV của bạn.',
+      templates: {
+        standard: {
+          name: 'Chuẩn ATS (Mặc định)',
+          description: 'Bố cục một cột hiện đại, có biểu tượng liên hệ.',
+        },
+        'academic-serif': {
+          name: 'Học thuật Cổ điển',
+          description: 'Tiêu đề in hoa căn giữa, chữ Serif & đường kẻ đậm.',
+        },
+      },
       cvLanguage: 'Ngôn ngữ CV & AI',
       cvLanguageDesc:
         'Ngôn ngữ nội dung CV và là ngôn ngữ phản hồi mặc định cho tất cả công cụ AI.',
@@ -875,6 +917,7 @@ export const translations = {
       fontSize: 'Cỡ chữ',
       lineHeight: 'Khoảng cách dòng',
       verticalSpacing: 'Khoảng cách giữa các mục',
+      itemSpacing: 'Khoảng cách giữa các item trong mục',
       pageSetup: 'Thiết lập trang & Căn lề',
       pageMargin: 'Lề trang (Margin)',
       marginTop: 'Lề trên',
@@ -894,6 +937,7 @@ export const translations = {
       hidePageBreak: 'Ẩn đường ngắt trang',
       showPageBreak: 'Hiện đường ngắt trang',
       controls: 'Tùy chỉnh',
+      templates: 'Mẫu CV',
       pageStarts: 'Bắt đầu trang {page}',
     },
     download: {

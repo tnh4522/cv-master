@@ -1,5 +1,9 @@
 import type { BasicsData, PdfSettings } from '@/types/resume';
-import { buildGoogleFontUrl } from '@/services/fontsService';
+import {
+  buildGoogleFontItalicUrl,
+  buildGoogleFontUrl,
+  supportsItalicFont,
+} from '@/services/fontsService';
 import { resolveMargins } from '@/lib/utils';
 
 export interface GeneratePdfParams {
@@ -84,12 +88,18 @@ export function buildStandaloneResumeHtml(
   resumeSheetElement: HTMLElement,
   pdfSettings: PdfSettings
 ): string {
-  const fontUrl = buildGoogleFontUrl(pdfSettings.fontFamily, [
+  const effectiveFontFamily =
+    pdfSettings.fontFamily ||
+    (pdfSettings.template === 'academic-serif' ? 'Tinos' : 'Work Sans');
+  const fontUrl = buildGoogleFontUrl(effectiveFontFamily, [
     '400',
     '500',
     '600',
     '700',
   ]);
+  const italicFontLink = supportsItalicFont(effectiveFontFamily)
+    ? `<link rel="stylesheet" href="${buildGoogleFontItalicUrl(effectiveFontFamily)}" />`
+    : '';
   const styleSheets: string[] = [];
   const margins = resolveMargins(pdfSettings.margin);
 
@@ -131,6 +141,7 @@ export function buildStandaloneResumeHtml(
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="${fontUrl}" />
+  ${italicFontLink}
   ${styleSheets.join('\n')}
   <style>
     @page {
@@ -173,6 +184,13 @@ export function buildStandaloneResumeHtml(
       list-style-type: decimal;
       padding-left: 2rem;
       line-height: inherit;
+    }
+    .template-academic-serif .preview ul,
+    .template-academic-serif .preview ol {
+      padding-left: 1.35rem;
+    }
+    .template-academic-serif a.no-underline {
+      text-decoration-line: none;
     }
     /* High-quality A4 print pagination rules */
     h1, h2, h3, h4, header {

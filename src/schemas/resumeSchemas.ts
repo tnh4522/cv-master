@@ -268,6 +268,7 @@ export const importSectionTitlesSchema = z.object({
 });
 
 export const importPdfSettingsSchema = z.object({
+  template: z.enum(["standard", "academic-serif"]).or(z.string()).optional(),
   fontFamily: z.string(),
   fontSize: z.number(),
   fontCategory: z
@@ -282,6 +283,7 @@ export const importPdfSettingsSchema = z.object({
     .or(z.string()),
   lineHeight: z.number(),
   verticalSpacing: z.number(),
+  itemSpacing: z.number().min(0).max(40).optional(),
   skillsLayout: z.enum(["inline", "grid-col", "grid-row"]).or(z.string()),
   pageBreakLine: z.boolean(),
   scale: z.number().optional(),

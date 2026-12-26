@@ -216,7 +216,7 @@ describe('Phase 5 Quality Assurance — Workflows, Responsive UI, Persistence, P
     unmount();
   });
 
-  it('supports full lifecycle, rendering, and translations for the softSkills (Kỹ năng mềm) section', async () => {
+  it('supports full lifecycle, rendering, and translations for the softSkills section', async () => {
     const store = useResumeStore.getState();
 
     // 1. Add a distinctive soft skill item
@@ -245,7 +245,7 @@ describe('Phase 5 Quality Assurance — Workflows, Responsive UI, Persistence, P
     expect(enResume.sectionTitles.softSkills).toBe('Soft Skills');
   });
 
-  it('supports full lifecycle, rendering, and translations for the research (Nghiên cứu khoa học) section', async () => {
+  it('supports full lifecycle, rendering, and translations for the research section', async () => {
     const store = useResumeStore.getState();
 
     // 1. Add a research item
@@ -274,11 +274,23 @@ describe('Phase 5 Quality Assurance — Workflows, Responsive UI, Persistence, P
     expect(
       screen.getByText('Lead Researcher / First Author')
     ).toBeInTheDocument();
-    expect(screen.getByText(/IEEE Access/)).toBeInTheDocument();
+    expect(screen.getByText('IEEE Access')).toBeInTheDocument();
+    expect(screen.queryByText(/—\s*IEEE Access/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Research Topics:/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Keywords:/i)).not.toBeInTheDocument();
     expect(
       screen.getByText(/Deep Learning, PyTorch, Medical Imaging/)
     ).toBeInTheDocument();
     unmount();
+
+    // 2b. Render in Classic Academic Serif template
+    usePdfSettingsStore.getState().updatePdfSettings({ template: 'academic-serif' });
+    const { unmount: unmountAcademic } = render(<ResumeSheet mode="preview" />);
+    expect(screen.getByText('IEEE Access')).toBeInTheDocument();
+    expect(screen.queryByText(/—\s*IEEE Access/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Research Topics:/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Keywords:/i)).not.toBeInTheDocument();
+    unmountAcademic();
 
     // 3. Translate to Vietnamese
     const viResume = await translateResume(updated, 'vi');

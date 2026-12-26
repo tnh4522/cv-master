@@ -3,48 +3,27 @@ import { Mail, Globe, Phone, MapPin, Calendar } from 'lucide-react';
 import { CustomFieldIcon, GithubIcon, LinkedInIcon } from '@/components/icons/CustomIcons';
 import { usePdfSettingsStore, useResumeStore } from '@/store/useResumeStore';
 import { loadFontStylesheet } from '@/services/fontsService';
-import { A4_HEIGHT_PX, A4_WIDTH_PX, isDobCustomField, resolveMargins } from '@/lib/utils';
+import { A4_HEIGHT_PX, A4_WIDTH_PX, resolveMargins } from '@/lib/utils';
+import { resolveTemplateId } from '@/lib/templates';
+import {
+  filterVisibleCustomFields,
+  getSkillsContainerClass,
+  isEmptyRichText,
+  isSafePhotoUrl,
+  isUrlValue,
+  normalizeHref,
+  resolveHeadingLineHeight,
+  resolveItemGapPx,
+  sanitizeSummaryHtml,
+  stripUrlProtocol,
+} from '@/components/preview/resumeRenderHelpers';
+import { AcademicSerifTemplate } from '@/components/preview/templates/AcademicSerifTemplate';
 import type { SectionKey } from '@/types/resume';
 import { useLanguage } from '@/context/LanguageContext';
 
+export { normalizeHref, sanitizeSummaryHtml };
+
 const SECTION_GAP_BASE = 2;
-
-export function sanitizeSummaryHtml(html?: string): string {
-  if (!html) return '';
-  return html
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
-    .replace(/<iframe[\s\S]*?>[\s\S]*?<\/iframe>/gi, '')
-    .replace(/<object[\s\S]*?>[\s\S]*?<\/object>/gi, '')
-    .replace(/<embed[^>]*>/gi, '')
-    .replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, '')
-    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-    .replace(/(href|src)\s*=\s*(?:"\s*(?:javascript|vbscript|data:text\/html)[^"]*"|'\s*(?:javascript|vbscript|data:text\/html)[^']*')/gi, '$1="#"')
-    .replace(/• /g, '')
-    .trim();
-}
-
-function isEmptyRichText(html?: string): boolean {
-  if (!html) return true;
-  const text = html.replace(/<[^>]+>/g, '').trim();
-  return text.length === 0;
-}
-
-function isUrlValue(val: string): boolean {
-  return /^(https?:\/\/|www\.)/i.test(val.trim());
-}
-
-export function normalizeHref(val: string): string {
-  const trimmed = val.trim();
-  if (/^(javascript|vbscript|data):/i.test(trimmed)) {
-    return '#';
-  }
-  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
-}
-
-function isSafePhotoUrl(url?: string): boolean {
-  if (!url) return false;
-  return /^(https?:\/\/|data:image\/|blob:)/i.test(url.trim());
-}
 
 export interface ResumeSheetProps {
   mode?: 'preview' | 'print';
@@ -60,14 +39,25 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
     const [sheetHeight, setSheetHeight] = useState<number>(A4_HEIGHT_PX);
 
     const {
+      template: rawTemplate,
       fontSize = 14,
       fontFamily,
       lineHeight = 5,
       verticalSpacing = 3,
+      itemSpacing,
       margin,
       pageBreakLine,
       skillsLayout = 'inline',
     } = pdfSettings || {};
+
+    const activeTemplate = resolveTemplateId(rawTemplate);
+    const resolvedFontFamily =
+      fontFamily ||
+      (activeTemplate === 'academic-serif' ? 'Tinos' : 'Work Sans');
+    const fontStack =
+      activeTemplate === 'academic-serif'
+        ? `"${resolvedFontFamily}", "Times New Roman", Times, Georgia, serif`
+        : `"${resolvedFontFamily}", sans-serif`;
 
     const { basics, sectionTitles } = resumeData;
     const safeLineHeight =
@@ -77,12 +67,13 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
     const lineHeightStyle = `${safeLineHeight * 0.25}rem`;
     // Gap between sections: slider value x 4px plus a small base for breathing room.
     const sectionGapPx = ((verticalSpacing ?? 3) + SECTION_GAP_BASE) * 4;
+    const itemGapPx = resolveItemGapPx(itemSpacing);
 
     useEffect(() => {
-      if (fontFamily) {
-        loadFontStylesheet(fontFamily);
+      if (resolvedFontFamily) {
+        loadFontStylesheet(resolvedFontFamily);
       }
-    }, [fontFamily]);
+    }, [resolvedFontFamily]);
 
     useEffect(() => {
       const el = internalRef.current;
@@ -187,7 +178,11 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
             >
               {sectionTitles.experience || 'Experience'}
             </h3>
-            <div className="space-y-2.5">
+            <div
+              data-section-items="experience"
+              className="flex flex-col"
+              style={{ rowGap: `${itemGapPx}px` }}
+            >
               {items.map((item) => (
                 <div key={item.id} data-resume-entry="true" className="space-y-0.5">
                   <div className="flex items-baseline justify-between gap-2">
@@ -253,7 +248,11 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
             >
               {sectionTitles.projects || 'Projects'}
             </h3>
-            <div className="space-y-2.5">
+            <div
+              data-section-items="projects"
+              className="flex flex-col"
+              style={{ rowGap: `${itemGapPx}px` }}
+            >
               {items.map((item) => (
                 <div key={item.id} data-resume-entry="true" className="space-y-0.5">
                   <div className="flex items-baseline justify-between gap-2">
@@ -320,7 +319,11 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
             >
               {sectionTitles.research || 'Research'}
             </h3>
-            <div className="space-y-2.5">
+            <div
+              data-section-items="research"
+              className="flex flex-col"
+              style={{ rowGap: `${itemGapPx}px` }}
+            >
               {items.map((item) => (
                 <div key={item.id} data-resume-entry="true" className="space-y-0.5">
                   <div className="flex items-baseline justify-between gap-2">
@@ -337,11 +340,6 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
                       ) : (
                         <span>{item.name}</span>
                       )}
-                      {(item.publisher || item.description) && (
-                        <span className="ml-1.5 font-normal text-neutral-700">
-                          — {item.publisher || item.description}
-                        </span>
-                      )}
                     </div>
                     {item.date && (
                       <span className="shrink-0 whitespace-nowrap text-neutral-700">
@@ -349,6 +347,11 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
                       </span>
                     )}
                   </div>
+                  {(item.publisher || item.description) && (
+                    <div className="text-neutral-700">
+                      {item.publisher || item.description}
+                    </div>
+                  )}
                   {item.role && (
                     <div className="italic text-neutral-800">{item.role}</div>
                   )}
@@ -366,7 +369,7 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
                       className="text-neutral-700"
                       style={{ lineHeight: lineHeightStyle }}
                     >
-                      <span className="font-semibold">Keywords: </span>
+                      <span className="font-semibold">Research Topics: </span>
                       {item.keywords.join(', ')}
                     </p>
                   )}
@@ -390,7 +393,11 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
             >
               {sectionTitles.education || 'Education'}
             </h3>
-            <div className="space-y-2">
+            <div
+              data-section-items="education"
+              className="flex flex-col"
+              style={{ rowGap: `${itemGapPx}px` }}
+            >
               {items.map((item) => (
                 <div key={item.id} data-resume-entry="true" className="space-y-0.5">
                   <div className="flex items-baseline justify-between gap-2">
@@ -442,12 +449,7 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
           (item) => !hiddenItemIds.includes(item.id)
         );
         if (items.length === 0) return null;
-        const skillsLayoutClass =
-          skillsLayout === 'grid-col'
-            ? 'grid grid-cols-2 gap-x-6 gap-y-1.5'
-            : skillsLayout === 'grid-row'
-            ? 'grid grid-cols-1 gap-y-1.5'
-            : 'flex flex-wrap gap-x-6 gap-y-1.5';
+        const skillsLayoutClass = getSkillsContainerClass(skillsLayout);
         return (
           <div key="skills" className="w-full">
             <h3
@@ -456,7 +458,12 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
             >
               {sectionTitles.skills || 'Skills'}
             </h3>
-            <div data-testid="skills-layout-container" className={skillsLayoutClass}>
+            <div
+              data-testid="skills-layout-container"
+              data-section-items="skills"
+              className={skillsLayoutClass}
+              style={{ rowGap: `${itemGapPx}px` }}
+            >
               {items.map((item) => (
                 <div
                   key={item.id}
@@ -482,12 +489,7 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
           (item) => !hiddenItemIds.includes(item.id)
         );
         if (items.length === 0) return null;
-        const skillsLayoutClass =
-          skillsLayout === 'grid-col'
-            ? 'grid grid-cols-2 gap-x-6 gap-y-1.5'
-            : skillsLayout === 'grid-row'
-            ? 'grid grid-cols-1 gap-y-1.5'
-            : 'flex flex-wrap gap-x-6 gap-y-1.5';
+        const skillsLayoutClass = getSkillsContainerClass(skillsLayout);
         return (
           <div key="softSkills" className="w-full">
             <h3
@@ -496,7 +498,12 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
             >
               {sectionTitles.softSkills || 'Soft Skills'}
             </h3>
-            <div data-testid="soft-skills-layout-container" className={skillsLayoutClass}>
+            <div
+              data-testid="soft-skills-layout-container"
+              data-section-items="softSkills"
+              className={skillsLayoutClass}
+              style={{ rowGap: `${itemGapPx}px` }}
+            >
               {items.map((item) => (
                 <div
                   key={item.id}
@@ -539,11 +546,13 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
               {sectionTitles.languages || 'Languages'}
             </h3>
             <div
+              data-section-items="languages"
               className={
                 hasExtendedDetails
-                  ? 'space-y-1.5'
-                  : 'flex flex-wrap gap-x-6 gap-y-1'
+                  ? 'flex flex-col'
+                  : 'flex flex-wrap gap-x-6'
               }
+              style={{ rowGap: `${itemGapPx}px` }}
             >
               {items.map((item) => {
                 const certText = [item.certificate, item.score]
@@ -607,7 +616,11 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
             >
               {sectionTitles.certifications || 'Certifications'}
             </h3>
-            <div className="space-y-2">
+            <div
+              data-section-items="certifications"
+              className="flex flex-col"
+              style={{ rowGap: `${itemGapPx}px` }}
+            >
               {items.map((item) => (
                 <div key={item.id} data-resume-entry="true" className="space-y-0.5">
                   <div className="flex items-baseline justify-between gap-2">
@@ -665,7 +678,11 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
             >
               {sectionTitles.awards || 'Awards'}
             </h3>
-            <div className="space-y-2">
+            <div
+              data-section-items="awards"
+              className="flex flex-col"
+              style={{ rowGap: `${itemGapPx}px` }}
+            >
               {items.map((item) => (
                 <div key={item.id} data-resume-entry="true" className="space-y-0.5">
                   <div className="flex items-baseline justify-between gap-2">
@@ -723,7 +740,11 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
             >
               {sectionTitles.volunteering || 'Volunteering'}
             </h3>
-            <div className="space-y-2">
+            <div
+              data-section-items="volunteering"
+              className="flex flex-col"
+              style={{ rowGap: `${itemGapPx}px` }}
+            >
               {items.map((item) => (
                 <div key={item.id} data-resume-entry="true" className="space-y-0.5">
                   <div className="flex items-baseline justify-between gap-2">
@@ -773,7 +794,11 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
             >
               {sectionTitles.interests || 'Interests'}
             </h3>
-            <div className="space-y-1.5">
+            <div
+              data-section-items="interests"
+              className="flex flex-col"
+              style={{ rowGap: `${itemGapPx}px` }}
+            >
               {items.map((item) => (
                 <div
                   key={item.id}
@@ -813,7 +838,8 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
       <div
         ref={setRefs}
         data-testid="resume-sheet"
-        className={`resume-sheet relative flex flex-col bg-white text-neutral-900 ${
+        data-template={activeTemplate}
+        className={`resume-sheet template-${activeTemplate} relative flex flex-col bg-white text-neutral-900 ${
           mode === 'preview' ? 'shadow-xl' : 'shadow-none'
         }`}
         style={{
@@ -821,7 +847,7 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
           minWidth: mode === 'preview' ? `${A4_WIDTH_PX}px` : '100%',
           minHeight: mode === 'preview' ? `${A4_HEIGHT_PX}px` : 'auto',
           fontSize: `${fontSize}px`,
-          fontFamily: `"${fontFamily}", sans-serif`,
+          fontFamily: fontStack,
           lineHeight: lineHeightStyle,
           padding:
             mode === 'preview'
@@ -829,6 +855,20 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
               : `0px ${margins.right}px 0px ${margins.left}px`,
         }}
       >
+        {activeTemplate === 'academic-serif' ? (
+          <AcademicSerifTemplate
+            resumeData={resumeData}
+            sectionOrder={sectionOrder}
+            hiddenItemIds={hiddenItemIds}
+            hiddenSections={hiddenSections}
+            fontSize={fontSize}
+            lineHeightStyle={lineHeightStyle}
+            verticalSpacing={verticalSpacing ?? 3}
+            sectionGapPx={sectionGapPx}
+            itemGapPx={itemGapPx}
+            skillsLayout={skillsLayout}
+          />
+        ) : (
         <div
           className="flex flex-1 flex-col w-full preview"
           style={{ gap: sectionGapPx }}
@@ -872,7 +912,10 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
                   className="font-bold tracking-tight text-neutral-900"
                   style={{
                     fontSize: `${fontSize + 10}px`,
-                    lineHeight: lineHeightStyle,
+                    lineHeight: resolveHeadingLineHeight(
+                      fontSize + 10,
+                      lineHeightStyle
+                    ),
                   }}
                 >
                   {basics.name}
@@ -883,14 +926,18 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
                   className="font-medium text-neutral-700"
                   style={{
                     fontSize: `${fontSize + 2}px`,
-                    lineHeight: lineHeightStyle,
+                    lineHeight: resolveHeadingLineHeight(
+                      fontSize + 2,
+                      lineHeightStyle
+                    ),
+                    marginTop: basics.name ? '2px' : undefined,
                   }}
                 >
                   {basics.title}
                 </p>
               )}
 
-              {/* Contact Information (2 fixed lines: 1. Mail, SDT, Ngày sinh, Địa chỉ | 2. LinkedIn, Portfolio) */}
+              {/* Contact Information (2 fixed lines: 1. Email, Phone, Date of Birth, Location | 2. LinkedIn, GitHub, Portfolio) */}
               <div
                 data-testid="personal-info-contacts"
                 className={`flex flex-col w-full text-neutral-700 ${alignmentItemsClass}`}
@@ -901,7 +948,7 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
                   marginTop: `${Math.max(4, (safeLineHeight - 3) * 2)}px`,
                 }}
               >
-                {/* 1. Mail, SDT, Ngày sinh, Địa chỉ */}
+                {/* 1. Email, Phone, Date of Birth, Location */}
                 {(basics.email ||
                   basics.phone?.value ||
                   basics.dateOfBirth?.value ||
@@ -965,7 +1012,7 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
                           rel="noreferrer"
                           className="hover:underline"
                         >
-                          {basics.linkedin.replace(/^https?:\/\/(www\.)?/i, '')}
+                          {stripUrlProtocol(basics.linkedin)}
                         </a>
                       </span>
                     )}
@@ -978,7 +1025,7 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
                           rel="noreferrer"
                           className="hover:underline"
                         >
-                          {basics.github.replace(/^https?:\/\/(www\.)?/i, '')}
+                          {stripUrlProtocol(basics.github)}
                         </a>
                       </span>
                     )}
@@ -991,7 +1038,7 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
                           rel="noreferrer"
                           className="hover:underline"
                         >
-                          {basics.website.replace(/^https?:\/\/(www\.)?/i, '')}
+                          {stripUrlProtocol(basics.website)}
                         </a>
                       </span>
                     )}
@@ -1000,18 +1047,10 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
 
                 {/* Legacy Custom Fields fallback (if any persisted from previous imports, excluding duplicate DOB/GitHub) */}
                 {(() => {
-                  const filteredCustomFields = (basics.customFields || []).filter(
-                    (field) => {
-                      if (isDobCustomField(field, basics.dateOfBirth?.value)) return false;
-                      if (
-                        basics.github &&
-                        field.name?.trim().toLowerCase() === 'github' &&
-                        (normalizeHref(field.value) === normalizeHref(basics.github) || !field.value.trim())
-                      ) {
-                        return false;
-                      }
-                      return true;
-                    }
+                  const filteredCustomFields = filterVisibleCustomFields(
+                    basics.customFields,
+                    basics.dateOfBirth?.value,
+                    basics.github
                   );
                   if (filteredCustomFields.length === 0) return null;
 
@@ -1065,6 +1104,7 @@ export const ResumeSheet = forwardRef<HTMLDivElement, ResumeSheetProps>(
           {/* Ordered CV Sections */}
           {sectionOrder.map((sectionKey) => renderSection(sectionKey))}
         </div>
+        )}
 
         {/* Multi-page A4 Break Lines (Preview mode only) */}
         {mode === 'preview' &&

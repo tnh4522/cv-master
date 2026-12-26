@@ -179,12 +179,14 @@ export const DEFAULT_SECTION_TITLES_VI: Record<SectionKey, string> = {
 export const initialResumeData = DEFAULT_RESUME_DATA;
 
 export const DEFAULT_PDF_SETTINGS: PdfSettings = {
+  template: "standard",
   fontSize: 14,
   fontFamily: "Work Sans",
   fontCategory: "ATS-Friendly",
   scale: CONFIG.SCALE.INITIAL,
   lineHeight: 5,
   verticalSpacing: 1,
+  itemSpacing: CONFIG.ITEMSPACING.INITIAL,
   margin: {
     MIN: CONFIG.MARGIN.MIN,
     MAX: CONFIG.MARGIN.MAX,
@@ -797,6 +799,14 @@ if (persistedPdfSettings) {
     persistedPdfSettings.lineHeight = DEFAULT_PDF_SETTINGS.lineHeight; // 5 -> 1.25rem
     hasChanges = true;
   }
+  if (
+    persistedPdfSettings.itemSpacing === undefined ||
+    typeof persistedPdfSettings.itemSpacing !== "number" ||
+    Number.isNaN(persistedPdfSettings.itemSpacing)
+  ) {
+    persistedPdfSettings.itemSpacing = DEFAULT_PDF_SETTINGS.itemSpacing;
+    hasChanges = true;
+  }
   if (hasChanges && typeof window !== "undefined") {
     try {
       localStorage.setItem("pdfSetting", JSON.stringify(persistedPdfSettings));
@@ -822,6 +832,14 @@ export const usePdfSettingsStore = create<PdfSettingsStoreState>((set) => ({
       !Number.isNaN(persistedPdfSettings.lineHeight)
         ? persistedPdfSettings.lineHeight
         : DEFAULT_PDF_SETTINGS.lineHeight,
+    itemSpacing:
+      typeof persistedPdfSettings?.itemSpacing === "number" &&
+      !Number.isNaN(persistedPdfSettings.itemSpacing)
+        ? Math.min(
+            CONFIG.ITEMSPACING.MAX,
+            Math.max(CONFIG.ITEMSPACING.MIN, persistedPdfSettings.itemSpacing)
+          )
+        : DEFAULT_PDF_SETTINGS.itemSpacing,
     margin: normalizeMargin(persistedPdfSettings?.margin),
   },
   setValue: (key, value) => {
