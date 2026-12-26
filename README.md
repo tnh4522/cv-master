@@ -1,226 +1,316 @@
-# 📄 CV Master — Modern Interactive CV/Resume Builder
+# CV Master
 
 <div align="center">
 
-![CV Master Logo](/public/logo.svg)
+<img src="./public/logo.svg" alt="CV Master Logo" width="72" height="72" />
 
-**Nền tảng tạo, chỉnh sửa và tối ưu hóa CV/Resume chuyên nghiệp chuẩn ATS với xem trước A4 thời gian thực, hỗ trợ trợ lý AI thông minh.**
+**An open-source, ATS-friendly CV & Resume Builder with real-time A4 WYSIWYG preview, multiple templates, Google Gemini AI assistance, and a stateless Chromium PDF export backend.**
 
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Express](https://img.shields.io/badge/Express-5.3-000000?logo=express&logoColor=white)](https://expressjs.com/)
 [![Vitest](https://img.shields.io/badge/Vitest-2.1-FCC72B?logo=vitest&logoColor=black)](https://vitest.dev/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](#license)
 
-[Tính năng](#-tính-năng-nổi-bật) • [Công nghệ](#-công-nghệ-sử-dụng) • [Cài đặt](#-cài-đặt--chạy-dự-án) • [Cấu trúc](#-cấu-trúc-thư-mục) • [Biến môi trường](#-biến-môi-trường) • [Kiểm thử](#-kiểm-thử-automated-tests)
+[Features](#features) • [Architecture](#architecture) • [Tech Stack](#tech-stack) • [Getting Started](#getting-started) • [API Endpoints](#stateless-pdf-backend-api) • [Environment Variables](#environment-variables) • [Testing](#testing) • [Deployment](#deployment)
 
 </div>
 
 ---
 
-## 🌟 Giới thiệu
+## Overview
 
-**CV Master** là ứng dụng web mã nguồn mở giúp lập trình viên và người tìm việc thiết kế hồ sơ năng lực (CV/Resume) chuẩn mực, đạt tỷ lệ vượt qua hệ thống **ATS (Applicant Tracking System)** cao nhất. 
+**CV Master** is a modern, database-free web application for crafting clean, recruiter-ready resumes optimized for **Applicant Tracking Systems (ATS)**.
 
-Ứng dụng cung cấp bảng điều khiển trực quan với khả năng xem trước trang giấy khổ A4 theo thời gian thực (WYSIWYG), kéo-thả sắp xếp các mục linh hoạt, tinh chỉnh typography, tự động kiểm tra ngắt trang nhiều trang, tích hợp trợ lý AI (Google Gemini) để viết lại tóm tắt, sửa lỗi chính tả và đánh giá độ phù hợp với tin tuyển dụng.
-
----
-
-## 🚀 Tính năng nổi bật
-
-### 1. 📝 Quản lý nội dung CV toàn diện
-- **Thông tin cá nhân (Personal Information)**: Họ tên, chức danh nghề nghiệp, và thông tin liên hệ được tối ưu chuẩn mực theo 2 dòng cố định: (1) Email, Số điện thoại, Ngày sinh, Địa chỉ; (2) LinkedIn, Portfolio/Website.
-- **Ảnh đại diện linh hoạt**: Tải ảnh trực tiếp (`PNG/JPG/WebP <= 2MB`) hoặc nhập URL, tùy chỉnh kích thước (`size: 40px – 200px`), bo tròn góc (`border-radius: 0 – 100px`), bật/tắt hiển thị trên bản in.
-- **Tóm tắt chuyên môn (Summary)**: Bộ soạn thảo Rich Text (TipTap) hỗ trợ định dạng danh sách, in đậm, in nghiêng, liên kết, và các công cụ AI.
-- **8+ danh mục động**:
-  - 💼 **Work Experience (Kinh nghiệm làm việc)**: Tên công ty, vị trí, khoảng thời gian, địa điểm, hình thức làm việc, website, mô tả chi tiết.
-  - 🚀 **Projects (Dự án nổi bật)**: Tên dự án, mô tả ngắn, năm hoàn thành, liên kết demo/repo, công nghệ/từ khóa (hỗ trợ kéo-thả sắp xếp chip tag).
-  - 🎓 **Education (Học vấn)**: Trường/viện, bằng cấp, chuyên ngành, thời gian đào tạo, thành tích.
-  - ⚡ **Technical Skills (Kỹ năng chuyên môn / Kỹ thuật)**: Nhóm kỹ năng, từ khóa/tags kéo-thả sắp xếp, tùy biến 3 dạng hiển thị (Inline, 2 cột Grid, 1 cột Dọc).
-  - 🤝 **Soft Skills (Kỹ năng mềm)**: Kỹ năng giao tiếp, làm việc nhóm, giải quyết vấn đề, quản lý thời gian... với gợi ý nhanh và kéo-thả sắp xếp chip tag.
-  - 🌐 **Languages (Ngoại ngữ)**: Cấp độ thành thạo, chứng chỉ (IELTS, TOEIC, JLPT...), điểm số, ngày cấp, link xác thực chứng chỉ và ghi chú.
-  - 📜 **Certifications (Chứng chỉ nghề nghiệp)**: Tên chứng chỉ, đơn vị cấp, ngày cấp, mã/đường dẫn xác thực.
-  - 🏆 **Awards (Giải thưởng & Danh hiệu)**: Tên giải thưởng, tổ chức trao thưởng, thời gian, mô tả.
-  - 🤝 **Volunteering (Hoạt động cộng đồng)**: Tổ chức, vai trò, mốc thời gian, địa điểm, đóng góp.
-  - 🎯 **Interests (Sở thích)**: Tên sở thích, mô tả chi tiết và từ khóa/tags đi kèm.
-
-### 2. 🔀 Tùy biến cấu trúc & Kéo thả (Drag & Drop)
-- Tự do đổi tên tiêu đề bất kỳ mục nào (Rename Section Titles).
-- **Kéo thả sắp xếp thứ tự các mục** trên CV qua thư viện `@dnd-kit`.
-- **Ẩn / Hiện mục bất kỳ**: Tạm ẩn kinh nghiệm hoặc dự án không phù hợp với vị trí ứng tuyển mà không cần xóa dữ liệu.
-- Nhân bản (Duplicate) nhanh chóng chỉ với 1 cú click.
-
-### 3. 📄 Live Canvas A4 & Tinh chỉnh bố cục in
-- Khung xem trước A4 tỉ lệ chuẩn (`210mm x 297mm`, `794px x 1122.5px`), hỗ trợ phóng to/thu nhỏ (Zoom in/out), kéo rê (Pan), và căn giữa tự động.
-- **Dấu chỉ ngắt trang thông minh (Page Break Indicator)**: Hiển thị đường nét đứt trực quan khi nội dung vượt quá trang 1, trang 2 để người dùng chủ động căn chỉnh độ dài trước khi xuất file.
-- **Controls & Styling Sheet**:
-  - Căn lề thông tin liên hệ: Trái (Left), Giữa (Center), Phải (Right).
-  - Kiểu bố cục kỹ năng: `Inline` (dàn ngang tiết kiệm dòng), `Grid Col` (2 cột cân đối), `Grid Row` (từng dòng riêng biệt).
-  - Typography: Tích hợp Google Fonts phân nhóm thông minh (ATS-Friendly, Sans-serif, Serif, Display, Monospace, Handwriting). Hỗ trợ font tiếng Việt như `Be Vietnam Pro`.
-  - Tùy chỉnh: Cỡ chữ (Font Size), chiều cao dòng (Line Height), khoảng cách mục (Vertical Spacing), lề trang (Page Margin).
-
-### 4. 🤖 Trợ lý AI & Đánh giá CV (Gemini AI)
-- **Công cụ viết trực tiếp trong editor**:
-  - ✨ *Improve Writing*: Tối ưu hóa câu từ theo hướng hành động, chuyên nghiệp hơn.
-  - 🔍 *Fix Typos*: Tự động rà soát và sửa lỗi chính tả, ngữ pháp tiếng Anh.
-  - 🎛️ *Customize Tone*: 6 chế độ điều chỉnh phong cách (`Shorter`, `Longer`, `More Formal`, `More Informal`, `More Creative`, `More Technical`).
-- **Trang phân tích ATS chuyên sâu (`/review`)**:
-  - Đánh giá hồ sơ dựa trên Tiêu đề công việc mục tiêu & Mô tả công việc (Job Description).
-  - Đồng hồ hiển thị Điểm tổng thể (Overall Score) và Độ phù hợp công việc (Job Fit %).
-  - Phân tích 4 tab: Tổng quan (Overview), Chi tiết ATS (Detailed Analysis), Đề xuất cải thiện (Recommendations), và Danh sách việc cần làm có Checkbox tương tác (Specific Improvements).
-
-### 5. 📥 Xuất & Nhập dữ liệu an toàn
-- **Nhập CV (Import)**:
-  - 📂 **CV Master JSON**: Tự động nhận diện, kiểm tra tính hợp lệ qua Zod Schema và khôi phục toàn bộ CV chỉ trong 1 bước.
-  - 📑 **PDF Resume Import**: Trích xuất dữ liệu từ văn bản PDF và ánh xạ vào các trường thông tin.
-  - 🖼️ **Image CV Import**: Phân tích ảnh chụp CV kèm thuật toán kiểm tra heuristic 6 tín hiệu để loại bỏ tài liệu không hợp lệ.
-- **Xuất CV (Export)**:
-  - 🖨️ **PDF Document**: Xuất PDF chuẩn in ấn chất lượng cao, giữ nguyên font chữ và màu sắc, tự động loại bỏ các công cụ hỗ trợ xem trước.
-  - 💾 **JSON Backup**: Lưu trữ file sao lưu ngoại tuyến để tiếp tục chỉnh sửa bất cứ lúc nào.
-
-### 6. 🌓 Giao diện & Trải nghiệm
-- Chế độ Sáng / Tối (Dark / Light Mode) mượt mà, lưu trạng thái tự động vào `localStorage`.
-- Giao diện đáp ứng (Responsive Layout): Chế độ 3 cột tiện lợi trên màn hình Desktop lớn và điều hướng chuyển đổi tab `Content / Preview` tối ưu cho điện thoại & tablet.
-- Bảo mật XSS nghiêm ngặt: Lọc mã độc trong Rich Text HTML, kiểm tra giao thức URL an toàn (`https://`, loại bỏ `javascript:`).
+All resume content and styling preferences persist automatically in the browser (`localStorage`), while an integrated **stateless Express + Headless Chromium backend** renders print-accurate A4 PDFs locally (via Vite middleware or standalone Node.js) and in serverless environments such as **Vercel** (`@sparticuz/chromium`). Optional **Google Gemini AI** integration powers inline copy editing, full-CV translation, and job-targeted ATS evaluation—with deterministic local fallbacks so every workflow continues working offline without an API key.
 
 ---
 
-## 🛠️ Công nghệ sử dụng
+## Features
 
-| Lĩnh vực | Thư viện / Công nghệ |
+### 1. Comprehensive Resume Content Management
+- **Personal Information**: Full name, job title/headline, email, phone, date of birth, location, LinkedIn, GitHub, portfolio/website, and arbitrary custom fields with selectable icons and line-break controls.
+- **Profile Photo Controls**: Direct file upload (`PNG`, `JPG`, `WebP` up to `2 MB`) or remote image URL, adjustable size (`40px–200px`), border radius (`0px–100px`), and show/hide toggle.
+- **Rich Text Editing**: Powered by TipTap (`bold`, `italic`, bullet/ordered lists, links, undo/redo) with built-in AI writing controls.
+- **12 Structured Resume Sections**:
+  - **Summary** — Professional profile and career overview.
+  - **Work Experience** — Company, role, date range, location, employment type (`Full-time`, `Part-time`, `Freelance`, `Internship`, `Remote`), link, and rich-text impact bullets.
+  - **Projects** — Name, subtitle, date, demo/repository link, summary, and drag-and-drop reorderable technology tags.
+  - **Research** — Paper/project title, role/authors, journal/conference/institution, date, DOI/URL, summary, and research topic tags.
+  - **Education** — Institution, degree, field of study, dates, website, and honors/coursework notes.
+  - **Technical Skills** — Grouped skill categories with reorderable tags and 3 layout modes (`Inline`, `Grid Col` 2-column, `Grid Row` single-column).
+  - **Soft Skills** — Optional category grouping, one-click quick suggestions, and reorderable tags.
+  - **Languages** — Proficiency level, certification (e.g., IELTS, TOEIC, DELF, JLPT), score, issue date, credential link, and AI-assisted proficiency descriptions.
+  - **Certifications** — Credential name, issuer, date, verification URL, and summary.
+  - **Awards** — Award title, issuing organization, date, link, and description.
+  - **Volunteering** — Organization, role, date, location, and contributions.
+  - **Interests** — Hobby/interest title with AI-assisted descriptions and keyword tag suggestions.
+
+### 2. Templates, Layout & Real-Time A4 Preview
+- **Multiple ATS-Ready Templates**:
+  - **Standard ATS**: Clean single-column modern layout with contact icons, avatar support, and configurable header alignment (`Left`, `Center`, `Right`).
+  - **Classic Academic**: Centered uppercase serif header (`Tinos`), bold horizontal section rules, compact LinkedIn/GitHub handles with full clickable links, and academic/research typography.
+- **Interactive A4 Canvas (`210mm × 297mm`)**: Smooth zoom, pan, recenter, scroll-behavior toggle (pan vs. zoom), quick template switcher popover, and toggleable dashed **A4 Page Break Indicators** (automatically stripped during print/PDF export).
+- **Fine-Grained Controls & Styling**:
+  - **Section & Item Reordering**: Drag-and-drop (`@dnd-kit`) and quick move-up/move-down buttons for both top-level sections and individual entries, plus one-click reset to default order.
+  - **Non-Destructive Visibility**: Hide/show individual items or entire sections from preview & PDF without deleting them, duplicate entries in one click, and rename any section heading.
+  - **Typography & Spacing**: Curated Google Fonts browser across 6 categories (`ATS-Friendly`, `Sans-serif`, `Serif`, `Display`, `Monospace`, `Handwriting`), Font Size (`12–18px`), Line Height (`1.00–2.50rem`), Section Vertical Spacing, Item Vertical Spacing (`0–24px`), and independent per-side page margins (`Top`, `Bottom`, `Left`, `Right`: `0–80px`).
+
+### 3. Google Gemini AI Assistant & ATS Review (`/review`)
+- **Inline Editor AI Tools** (powered by `@google/genai` Interactions API):
+  - **Improve Writing**: Refines bullets and summaries with stronger action verbs while preserving HTML tags.
+  - **Fix Typos**: Corrects spelling, grammar, and punctuation in place.
+  - **Customize Tone**: 6 presets — `Shorter`, `Longer`, `More Formal`, `More Informal`, `More Creative`, and `More Technical`.
+- **AI CV Review & ATS Dashboard (`/review`)**:
+  - Evaluates your resume against a target job title and job description (minimum 100 characters).
+  - Displays circular gauges for **Overall Score** and **Job Fit %**, candidate fit level badge, and estimated improvement time.
+  - Organized across 4 tabs: **Overview**, **Detailed Analysis**, **Recommendations** (prioritized), and **Improvements** (interactive checklist).
+- **Offline Local Fallbacks**: When `VITE_GEMINI_API_KEY` is omitted or unreachable, deterministic local adapters keep all writing, translation, import, and review workflows functional.
+
+### 4. Bilingual Support (English & Vietnamese)
+- **Decoupled UI & CV Languages**:
+  - **Interface Language (`EN` / `VI`)** defaults to English and controls application chrome (menus, buttons, tooltips, dialogs) without touching resume data.
+  - **CV & AI Language (`EN` / `VI`)** independently controls CV section titles, template labels, and the response language of all AI writing and review tools.
+- **Full-CV AI Translation**: Translate every resume section between English and Vietnamese while preserving formatting, HTML tags, dates, and URLs.
+
+### 5. Import, Smart Merge & Modular JSON Workflows
+- **Import CV**:
+  - **CV Master JSON (`.json`)**: Zod-validated backup restoration with choice of **Replace** or **Merge** mode.
+  - **PDF Resume (`.pdf`)**: Text extraction with live preview and structured field mapping.
+  - **Image Resume (`.png`, `.jpg`, `.jpeg`)**: Vision-based extraction with a 6-signal heuristic validator.
+- **Smart CV Merge**: Upload one or multiple `.json` files to fill missing personal info, merge new sections/items, and deduplicate skill keywords without overwriting existing edits—complete with a pre-merge diff preview.
+- **Per-Section JSON Import & Export**: Paste or upload `.json` snippets (with sample templates) directly into any section, or export any individual section as an array or wrapped JSON object (optionally excluding hidden items).
+
+### 6. Print-Accurate A4 PDF Export & Security
+- **Stateless Chromium PDF Engine**: Renders A4 PDFs with exact fonts, margins, and pagination rules (`break-inside: avoid`, `break-after: avoid`), plus RFC 6266/5987 Unicode `Content-Disposition` filenames and automatic browser-print fallback.
+- **Defense-in-Depth Hardening**:
+  - Strict HTML/XSS sanitization strips `<script>`, `<iframe>`, `<object>`, `<embed>`, inline `on*` handlers, and dangerous URL protocols (`javascript:`, `vbscript:`, `data:text/html`) on both client and server.
+  - SSRF/LFI request guard in the PDF renderer blocks `file://`, `localhost`, and private/cloud-metadata IP ranges.
+- **Responsive & Accessible UI**: Desktop 3-column workspace (`SectionNavRail` + `EditorPanel` + `PreviewCanvas`), mobile `Content / Preview` tab switcher, and persisted Light/Dark theme.
+
+---
+
+## Architecture
+
+CV Master uses a **zero-database** architecture:
+
+```text
+┌─────────────────────────────────────────────────────────────────────────┐
+│                         Browser (React + Vite)                          │
+│  Zustand Stores (localStorage)  •  TipTap Editor  •  Live A4 Preview   │
+│  Gemini AI Client (@google/genai) + Deterministic Offline Fallbacks     │
+└─────────────────────────────┬───────────────────────────────────────────┘
+                              │ POST /api/pdf (HTML or ResumeData JSON)
+                              ▼
+┌─────────────────────────────────────────────────────────────────────────┐
+│            Stateless PDF Backend (Express 5 + Zod + Puppeteer)          │
+│  • Local Dev / Preview: Mounted via Vite plugin (server/vitePlugin.ts)  │
+│  • Standalone Node.js:  server/index.ts (serves dist/ + API)            │
+│  • Vercel Serverless:   api/pdf.ts, api/health.ts, api/upload-photo.ts  │
+│  • Rendering Engine:    Local Chrome/Edge or @sparticuz/chromium        │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Tech Stack
+
+| Layer | Technologies |
 |---|---|
-| **Frontend Core** | [React 18](https://react.dev/), [TypeScript 5](https://www.typescriptlang.org/), [Vite 5](https://vitejs.dev/) |
-| **Styling & UI** | [Tailwind CSS 3](https://tailwindcss.com/), [Radix UI Primitives](https://www.radix-ui.com/), [Lucide React](https://lucide.dev/) |
-| **Quản lý trạng thái** | [Zustand 5](https://zustand.docs.pmnd.rs/) (với cơ chế persist `localStorage` tự động) |
-| **Biểu mẫu & Kiểm thực** | [React Hook Form](https://react-hook-form.com/), [Zod 3](https://zod.dev/) |
-| **Soạn thảo Rich Text** | [TipTap 2](https://tiptap.dev/) (Document, Paragraph, Text, Lists, Link, History) |
-| **Kéo thả (DnD)** | [@dnd-kit/core](https://dndkit.com/), `@dnd-kit/sortable` |
-| **Canvas & Preview** | [react-zoom-pan-pinch](https://github.com/BetterTyped/react-zoom-pan-pinch) |
-| **Trí tuệ nhân tạo (AI)** | [Google GenAI SDK (`@google/genai`)](https://ai.google.dev/) — Interactions API (`gemini-3.8-flash` / `gemini-3.5-flash-lite`) |
-| **Kiểm thử (Testing)** | [Vitest](https://vitest.dev/), [@testing-library/react](https://testing-library.com/), [jsdom](https://github.com/jsdom/jsdom) |
+| **Frontend** | React 18, TypeScript 5.6, Vite 5.4, React Router 6 |
+| **UI & Styling** | Tailwind CSS 3.4, Radix UI Primitives, Lucide React, `cmdk` |
+| **State Management** | Zustand 5 (with `localStorage` persistence) |
+| **Forms & Validation** | React Hook Form 7, Zod 3 |
+| **Rich Text & DnD** | TipTap 2, `@dnd-kit/core`, `@dnd-kit/sortable`, `react-zoom-pan-pinch` |
+| **AI Integration** | Google GenAI SDK (`@google/genai` Interactions API) |
+| **Stateless PDF Backend** | Express 5, `puppeteer-core`, `@sparticuz/chromium`, `tsx` |
+| **Testing** | Vitest 2, Testing Library (`@testing-library/react`), Supertest, jsdom |
 
 ---
 
-## 💻 Cài đặt & Chạy dự án
+## Getting Started
 
-### Yêu cầu hệ thống
-- **Node.js**: Phiên bản 18.x trở lên
-- **Trình quản lý gói**: `npm`, `yarn`, hoặc `pnpm`
+### Prerequisites
+- **Node.js** `18.x` or later (`20.x+` recommended)
+- **npm** (or compatible package manager)
+- *(Optional for local server-side PDF rendering)* Google Chrome, Microsoft Edge, or Chromium installed locally
 
-### Các bước cài đặt
+### Installation
 
-1. **Clone kho lưu trữ về máy**:
+1. **Clone the repository**:
    ```bash
    git clone https://github.com/tnh4522/cv-master.git
    cd cv-master
    ```
 
-2. **Cài đặt các gói phụ thuộc**:
+2. **Install dependencies**:
    ```bash
    npm install
    ```
 
-3. **Cấu hình biến môi trường (Tùy chọn)**:
-   Tạo file `.env.local` ở thư mục gốc nếu bạn muốn sử dụng tính năng Gemini AI trực tuyến:
+3. **Configure environment variables (optional)**:
+   Create a `.env.local` file in the project root:
    ```env
-   VITE_GEMINI_API_KEY=your_google_gemini_api_key_here
+   VITE_GEMINI_API_KEY=your_google_gemini_api_key
    VITE_GEMINI_MODEL=gemini-3.8-flash
    ```
-   > *Lưu ý: Nếu không cấu hình khóa API Gemini, ứng dụng vẫn hoạt động 100% trơn tru nhờ bộ xử lý dữ liệu và thuật toán phân tích cục bộ (Local Fallback Adapters).*
+   > **Note:** No API key is required to run the app. Without `VITE_GEMINI_API_KEY`, CV Master automatically uses built-in local fallbacks for writing tools, translation, and ATS review.
 
-4. **Khởi chạy môi trường phát triển (Dev Server)**:
+4. **Start the development server**:
    ```bash
    npm run dev
    ```
-   Mở trình duyệt tại địa chỉ: `http://localhost:5173`
+   Open [http://localhost:5173](http://localhost:5173). The stateless PDF backend routes (`/api/pdf`, `/api/health`, `/api/upload-photo`) are automatically mounted inside Vite's dev server.
 
-5. **Đóng gói mã nguồn cho Production**:
-   ```bash
-   npm run build
-   ```
+### Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start Vite dev server with embedded stateless PDF backend middleware |
+| `npm run server` | Run standalone Express PDF backend on `http://localhost:3001` |
+| `npm run dev:server` | Run standalone backend in watch mode (`tsx watch`) |
+| `npm run build` | Run TypeScript type check (`tsc -b`) and create production build in `dist/` |
+| `npm start` | Build frontend and launch unified Express server serving `dist/` + PDF API |
+| `npm run preview` | Preview production build with embedded PDF backend middleware |
+| `npm test` | Run the full Vitest test suite once |
+| `npm run test:watch` | Run Vitest in interactive watch mode |
 
 ---
 
-## 📁 Cấu trúc thư mục
+## Project Structure
 
 ```text
 cv-master/
-├── public/                     # Tài nguyên tĩnh (logo, favicon...)
+├── api/                          # Vercel serverless function entrypoints
+│   ├── health.ts                 # GET /api/health
+│   ├── pdf.ts                    # POST /api/pdf
+│   └── upload-photo.ts           # POST /api/upload-photo
+├── server/                       # Stateless Express + Puppeteer PDF backend
+│   ├── schemas/
+│   │   └── pdfSchema.ts          # Zod schemas & per-side margin resolver
+│   ├── services/
+│   │   ├── academicSerifHtmlRenderer.ts
+│   │   ├── htmlNormalizer.ts     # A4 CSS, XSS sanitizer, RFC 5987 headers
+│   │   ├── pdfGenerator.ts       # Local Chrome/Edge & @sparticuz/chromium engine
+│   │   └── resumeHtmlRenderer.ts # Server-side ResumeData -> HTML renderer
+│   ├── app.ts                    # Express app factory (zero database)
+│   ├── index.ts                  # Standalone production server entrypoint
+│   └── vitePlugin.ts             # Vite dev/preview middleware plugin
 ├── src/
 │   ├── components/
-│   │   ├── controls/           # Bộ điều khiển bố cục (FontPicker, DndSections, ControlsSheet)
-│   │   ├── editor/             # Các panel chỉnh sửa (Basics, Summary, SectionList, RichText)
-│   │   ├── icons/              # Bộ icon tùy biến (SectionIcon, CustomFieldIcon, LinkedIn, WhatsApp...)
-│   │   ├── layout/             # Layout chính (Header, Navigation Rail)
-│   │   ├── modals/             # Hộp thoại popup (SectionDialogs, Import, Download, AiReview)
-│   │   ├── preview/            # Xem trước A4 (ResumeSheet, PreviewCanvas)
-│   │   └── ui/                 # Thành phần giao diện nền tảng (Radix UI, Form, Toast)
-│   ├── context/                # React Contexts (ThemeContext, DialogContext)
-│   ├── lib/                    # Tiện ích bổ trợ (cn, hằng số cấu hình, debounce, math)
-│   ├── pages/                  # Các trang (WorkspacePage, ReviewPage)
-│   ├── schemas/                # Lược đồ kiểm thực Zod (resumeSchemas, importSchemas)
-│   ├── services/               # Dịch vụ tích hợp (aiService, pdfService, photoService, fontsService, importService)
-│   ├── store/                  # Quản lý state toàn cục (useResumeStore, usePdfSettingsStore, useReviewStore)
-│   ├── test/                   # Bộ kiểm thử chất lượng tự động (Phase 2 -> Phase 5)
-│   ├── types/                  # Định nghĩa kiểu dữ liệu TypeScript (resume.ts)
-│   ├── App.tsx                 # Điều hướng Router & ErrorBoundary
-│   ├── main.tsx                # Điểm khởi chạy ứng dụng
-│   └── index.css               # Định dạng CSS gốc & Biến màu Tailwind
-├── docs/                       # Tài liệu nghiên cứu kiến trúc & đặc tả kỹ thuật
-├── vite.config.ts              # Cấu hình Vite & Vitest
-├── tailwind.config.js          # Cấu hình Tailwind CSS
-└── tsconfig.json               # Cấu hình TypeScript
+│   │   ├── controls/             # ControlsSheet, TemplatePicker, FontPicker, DndSections
+│   │   ├── editor/               # BasicsEditor, SummaryEditor, SectionListEditor, RichTextEditor
+│   │   ├── icons/                # Custom SVG & section icons
+│   │   ├── layout/               # Header, CvLanguageSelector
+│   │   ├── modals/               # SectionDialogs, Download, Import, Merge, AI Review, Translate, Section JSON
+│   │   ├── preview/              # PreviewCanvas, ResumeSheet, templates/AcademicSerifTemplate
+│   │   └── ui/                   # Radix UI primitives, form helpers, toast notifications
+│   ├── context/                  # LanguageContext, ThemeContext, DialogContext
+│   ├── lib/                      # i18n dictionaries, templates registry, config & utilities
+│   ├── pages/                    # WorkspacePage (/), ReviewPage (/review)
+│   ├── schemas/                  # Zod schemas for resume, sections, and JSON backups
+│   ├── services/                 # aiService, pdfService, importService, mergeService, sectionJsonService, fontsService, photoService
+│   ├── store/                    # Zustand stores (useResumeStore, usePdfSettingsStore, useReviewStore)
+│   ├── test/                     # Automated Vitest test suites
+│   └── types/                    # Shared TypeScript interfaces
+├── docs/                         # Technical specifications & progress documentation
+├── public/                       # Static assets (logo.svg)
+├── vercel.json                   # Vercel rewrites & serverless function config
+├── vite.config.ts                # Vite & Vitest configuration
+├── tailwind.config.js            # Tailwind CSS configuration
+└── tsconfig.json                 # TypeScript configuration
 ```
 
 ---
 
-## 🔑 Biến môi trường
+## Stateless PDF Backend API
 
-Bạn có thể tạo file `.env.local` để tinh chỉnh các tham số sau:
+The backend requires **no database** and exposes the following endpoints (available under both `/api/*` and root aliases):
 
-| Tên biến | Bắt buộc | Mặc định | Mô tả |
-|---|:---:|---|---|
-| `VITE_GEMINI_API_KEY` | Không | `undefined` | Khóa API Google Gemini cho các tính năng AI (`@google/genai` Interactions API) |
-| `VITE_GEMINI_MODEL` | Không | `gemini-3.8-flash` | Tên model Gemini muốn sử dụng |
-| `VITE_GOOGLE_FONTS_API_KEY` | Không | `undefined` | Khóa API để lấy danh sách font động từ Google Fonts |
-| `VITE_PDF_API_URL` | Không | `undefined` | Endpoint dịch vụ render PDF server-side (mặc định dùng print trình duyệt) |
-| `VITE_PHOTO_UPLOAD_URL` | Không | `undefined` | Endpoint tải ảnh đại diện lên cloud (mặc định nén Data URL) |
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/health` (or `/health`) | Returns service health, stateless/database-free status, and Chromium availability. |
+| `POST` | `/api/pdf` (or `/pdf`) | Renders an A4 PDF binary (`application/pdf`) from either pre-rendered `htmlContent` or structured `resumeData` + `pdfSettings` JSON (max payload `15 MB`). |
+| `POST` | `/api/upload-photo` (or `/upload-photo`) | Validates and echoes base64 image data URLs (`PNG`, `JPEG`, `WebP`, `<= 2 MB`) statelessly. |
 
 ---
 
-## 🧪 Kiểm thử (Automated Tests)
+## Environment Variables
 
-Dự án bao gồm bộ kiểm thử tự động toàn diện được viết bằng **Vitest** và **Testing Library**, bao phủ từ tính năng cốt lõi đến các kịch bản thực tế:
+All environment variables are optional and can be defined in `.env.local` (for local development) or your hosting provider's environment settings:
+
+| Variable | Required | Default | Description |
+|---|:---:|---|---|
+| `VITE_GEMINI_API_KEY` | No | — | Google Gemini API key for `@google/genai` Interactions API features. |
+| `VITE_GEMINI_MODEL` | No | `gemini-3.8-flash` | Gemini model identifier used for writing tools, translation, and ATS review. |
+| `VITE_GOOGLE_FONTS_API_KEY` | No | — | Optional Google Fonts API key for dynamic catalog fetching (falls back to built-in curated catalog). |
+| `VITE_PDF_API_URL` | No | `/api/pdf` | Override URL for an external PDF rendering endpoint. |
+| `VITE_PHOTO_UPLOAD_URL` | No | — | Optional remote photo upload endpoint (defaults to local base64 Data URL persistence). |
+| `PORT` | No | `3001` | Port used by the standalone Express backend (`npm run server` / `npm start`). |
+| `PUPPETEER_EXECUTABLE_PATH` | No | Auto-detected | Explicit path to Chrome, Edge, or Chromium binary for local headless PDF generation (`CHROME_PATH` and `EDGE_PATH` are also checked). |
+
+---
+
+## Testing
+
+Run the full automated test suite with Vitest:
 
 ```bash
-# Chạy toàn bộ test suite một lần
+# Run all tests once
 npm test
 
-# Chạy test ở chế độ theo dõi (Watch mode)
+# Watch mode
 npm run test:watch
 ```
 
-### Các nhóm kiểm thử chính:
-- **`phase2.test.tsx`**: Kiểm tra Zustand store, tính hợp lệ của toàn bộ Zod schemas, đồng bộ `localStorage`, và hiển thị ResumeSheet.
-- **`phase3.test.tsx`**: Kiểm tra trích xuất PDF/Ảnh, bộ lọc kích thước/định dạng ảnh, khử mã độc JSON, và import file JSON thực tế.
-- **`phase4.test.tsx`**: Kiểm tra bộ adapter AI Gemini, 6 presets tùy biến văn bản, guard clauses chặn CV rỗng, và trang phân tích `/review`.
-- **`phase5.test.tsx`**: Kiểm tra vòng đời CRUD trên toàn bộ 9 mục CV, chuyển đổi giao diện Desktop/Mobile, kiểm tra đường chỉ ngắt trang A4, khả năng tự phục hồi khi API ngoài gặp sự cố, và bảo mật lọc mã XSS.
+### Test Suites (`src/test/`)
+- **`phase2.test.tsx`**: Zustand stores, Zod validation schemas, `localStorage` hydration, legacy DOB deduplication, custom fields, and `ResumeSheet` rendering.
+- **`phase3.test.tsx`**: PDF/Image/JSON import workflows, 6-signal image heuristic validator, profile photo validation, and Smart CV Merge.
+- **`phase4.test.tsx`**: Gemini AI service adapter, 6 tone presets, empty-resume guard clauses, `/review` dashboard, full-CV translation, and independent UI vs. CV language handling.
+- **`phase5.test.tsx`**: Full CRUD across all sections (`experience` through `research`, `softSkills`, `interests`), responsive desktop/mobile layouts, theme persistence, A4 page-break rendering & stripping, offline resilience, XSS sanitization, and UI language switching.
+- **`dnd-sections.test.tsx`**: Section drag-and-drop/button reordering, reset order, and per-section item reordering.
+- **`section-json.test.tsx`**: Modular per-section JSON parsing, sample loading, validation errors, and array/wrapped JSON export.
+- **`templates.test.tsx`**: Standard ATS vs. Classic Academic Serif switching, handle-only social links, item vertical spacing (`0–24px`), client/server HTML parity, and XSS safety.
+- **`pdf-backend.test.tsx`**: Stateless Express API endpoints (`/api/health`, `/api/pdf`, `/api/upload-photo`), HTML normalization, RFC 5987 Unicode filenames, SSRF/LFI URL blocking, and headless Chromium A4 PDF generation.
 
 ---
 
-## 🤝 Đóng góp phát triển (Contributing)
+## Deployment
 
-Mọi ý kiến đóng góp, báo lỗi hoặc yêu cầu tính năng mới đều được hoan nghênh:
+### Deploying to Vercel
 
-1. Fork dự án
-2. Tạo nhánh tính năng mới (`git checkout -b feature/AmazingFeature`)
-3. Commit các thay đổi (`git commit -m 'feat: Add some AmazingFeature'`)
-4. Push lên nhánh của bạn (`git push origin feature/AmazingFeature`)
-5. Mở một **Pull Request**
+CV Master includes a preconfigured [`vercel.json`](./vercel.json) and serverless functions under [`api/`](./api/):
+
+1. Push the repository to GitHub and import it in [Vercel](https://vercel.com/).
+2. Configure optional environment variables (such as `VITE_GEMINI_API_KEY`) in the Vercel project settings.
+3. Deploy — Vercel builds the Vite frontend and deploys `/api/pdf`, `/api/health`, and `/api/upload-photo` automatically using `@sparticuz/chromium` with a `60s` max duration.
+
+### Self-Hosting (Single Node.js Server)
+
+```bash
+npm install
+npm start
+```
+
+This builds `dist/` and starts the Express server serving both the SPA frontend and the stateless PDF API on `http://localhost:3001` (configurable via `PORT`).
 
 ---
 
-## 📄 Bản quyền (License)
+## Contributing
 
-Dự án được phân phối dưới giấy phép **MIT License**. Bạn hoàn toàn có thể tự do sử dụng, chỉnh sửa và triển khai cho mục đích cá nhân hoặc thương mại.
+Contributions, bug reports, and feature requests are welcome:
+
+1. Fork the repository.
+2. Create a feature branch (`git checkout -b feat/your-feature`).
+3. Make your changes and add/update tests.
+4. Verify the build and tests pass (`npm run build && npm test`).
+5. Commit using [Conventional Commits](https://www.conventionalcommits.org/) (`git commit -m "feat: add your feature"`).
+6. Push your branch and open a Pull Request.
+
+---
+
+## License
+
+This project is open-source and available under the **MIT License**.
