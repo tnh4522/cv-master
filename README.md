@@ -1,116 +1,137 @@
-# CV Master
-
 <div align="center">
 
-<img src="./public/logo.svg" alt="CV Master Logo" width="72" height="72" />
+<img src="./public/logo.svg" alt="CV Master Logo" width="76" height="76" />
 
-**An open-source, ATS-friendly CV & Resume Builder with real-time A4 WYSIWYG preview, multiple templates, Google Gemini AI assistance, and a stateless Chromium PDF export backend.**
+# CV Master
 
-[![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Express](https://img.shields.io/badge/Express-5.3-000000?logo=express&logoColor=white)](https://expressjs.com/)
-[![Vitest](https://img.shields.io/badge/Vitest-2.1-FCC72B?logo=vitest&logoColor=black)](https://vitest.dev/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](#license)
+**Open-source, ATS-friendly CV & Resume Builder with real-time A4 WYSIWYG preview, multi-template rendering, Google Gemini AI assistance, and a stateless Chromium PDF engine.**
 
-[Features](#features) • [Architecture](#architecture) • [Tech Stack](#tech-stack) • [Getting Started](#getting-started) • [API Endpoints](#stateless-pdf-backend-api) • [Environment Variables](#environment-variables) • [Testing](#testing) • [Deployment](#deployment)
+[![React](https://img.shields.io/badge/React-18.3-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Express](https://img.shields.io/badge/Express-5.3-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
+[![Vitest](https://img.shields.io/badge/Vitest-77_Tests_Passing-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=flat-square)](#license)
+
+<p>
+  <a href="#key-highlights">Highlights</a> •
+  <a href="#templates">Templates</a> •
+  <a href="#features">Features</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#getting-started">Getting Started</a> •
+  <a href="#api-reference">API Reference</a> •
+  <a href="#deployment">Deployment</a> •
+  <a href="#testing">Testing</a>
+</p>
 
 </div>
 
 ---
 
-## Overview
+## Key Highlights
 
-**CV Master** is a modern, database-free web application for crafting clean, recruiter-ready resumes optimized for **Applicant Tracking Systems (ATS)**.
+**CV Master** is a local-first, database-free resume workspace built to produce crisp, recruiter-ready A4 documents that parse reliably across modern **Applicant Tracking Systems (ATS)**.
 
-All resume content and styling preferences persist automatically in the browser (`localStorage`), while an integrated **stateless Express + Headless Chromium backend** renders print-accurate A4 PDFs locally (via Vite middleware or standalone Node.js) and in serverless environments such as **Vercel** (`@sparticuz/chromium`). Optional **Google Gemini AI** integration powers inline copy editing, full-CV translation, and job-targeted ATS evaluation—with deterministic local fallbacks so every workflow continues working offline without an API key.
+| Pillar | What You Get |
+|---|---|
+| **Local-First & Zero Database** | All resume data, styling preferences, and theme settings persist automatically in `localStorage`. No accounts, no tracking, and zero server-side data storage. |
+| **Print-Accurate A4 PDF Engine** | Stateless Express 5 + `puppeteer-core` backend renders pixel-accurate A4 PDFs via local Chrome/Edge or `@sparticuz/chromium` on Vercel Serverless, with automatic browser-print fallback. |
+| **Multi-Template & WYSIWYG Canvas** | Live `210mm × 297mm` A4 preview with zoom/pan, dashed multi-page break indicators, drag-and-drop section/item reordering, and granular typography, spacing, and per-side margin controls. |
+| **Google Gemini AI + Offline Fallbacks** | Inline copy editing (*Improve Writing*, *Fix Typos*, 6 *Customize Tone* presets), full-CV translation, and a 4-tab ATS Review Dashboard (`/review`) powered by `@google/genai` with deterministic offline fallbacks. |
+| **Decoupled Bilingual UX (EN / VI)** | Application UI language (`EN` / `VI`, English default) operates independently from CV content & AI response language (`EN` / `VI`). |
+| **Modular Import, Merge & JSON** | Import from PDF, Image, or JSON; smart-merge multiple `.json` backups without overwriting existing edits; import/export any individual section as JSON. |
+
+---
+
+## Templates
+
+Switch seamlessly between ATS-optimized templates from either the **Controls & Styling** drawer or the floating **Preview Canvas** toolbar—both templates share client/server HTML parity for identical browser previews and PDF exports.
+
+| Template | ID | Default Font | Header & Visual Style | Best Suited For |
+|---|---|---|---|---|
+| **Standard ATS** | `standard` | `Work Sans` | Clean single-column modern layout, optional profile photo, contact icons, configurable alignment (`Left` / `Center` / `Right`). | Software engineering, product, design, and general industry roles. |
+| **Classic Academic** | `academic-serif` | `Tinos` | Centered uppercase serif header, bold horizontal section rules, compact handle-only LinkedIn & GitHub links with full clickable URLs. | Academic CVs, research positions, ML/data science, and formal corporate roles. |
 
 ---
 
 ## Features
 
-### 1. Comprehensive Resume Content Management
-- **Personal Information**: Full name, job title/headline, email, phone, date of birth, location, LinkedIn, GitHub, portfolio/website, and arbitrary custom fields with selectable icons and line-break controls.
-- **Profile Photo Controls**: Direct file upload (`PNG`, `JPG`, `WebP` up to `2 MB`) or remote image URL, adjustable size (`40px–200px`), border radius (`0px–100px`), and show/hide toggle.
-- **Rich Text Editing**: Powered by TipTap (`bold`, `italic`, bullet/ordered lists, links, undo/redo) with built-in AI writing controls.
-- **12 Structured Resume Sections**:
-  - **Summary** — Professional profile and career overview.
-  - **Work Experience** — Company, role, date range, location, employment type (`Full-time`, `Part-time`, `Freelance`, `Internship`, `Remote`), link, and rich-text impact bullets.
-  - **Projects** — Name, subtitle, date, demo/repository link, summary, and drag-and-drop reorderable technology tags.
-  - **Research** — Paper/project title, role/authors, journal/conference/institution, date, DOI/URL, summary, and research topic tags.
-  - **Education** — Institution, degree, field of study, dates, website, and honors/coursework notes.
-  - **Technical Skills** — Grouped skill categories with reorderable tags and 3 layout modes (`Inline`, `Grid Col` 2-column, `Grid Row` single-column).
-  - **Soft Skills** — Optional category grouping, one-click quick suggestions, and reorderable tags.
-  - **Languages** — Proficiency level, certification (e.g., IELTS, TOEIC, DELF, JLPT), score, issue date, credential link, and AI-assisted proficiency descriptions.
-  - **Certifications** — Credential name, issuer, date, verification URL, and summary.
-  - **Awards** — Award title, issuing organization, date, link, and description.
-  - **Volunteering** — Organization, role, date, location, and contributions.
-  - **Interests** — Hobby/interest title with AI-assisted descriptions and keyword tag suggestions.
+### Resume Content & Structured Sections
 
-### 2. Templates, Layout & Real-Time A4 Preview
-- **Multiple ATS-Ready Templates**:
-  - **Standard ATS**: Clean single-column modern layout with contact icons, avatar support, and configurable header alignment (`Left`, `Center`, `Right`).
-  - **Classic Academic**: Centered uppercase serif header (`Tinos`), bold horizontal section rules, compact LinkedIn/GitHub handles with full clickable links, and academic/research typography.
-- **Interactive A4 Canvas (`210mm × 297mm`)**: Smooth zoom, pan, recenter, scroll-behavior toggle (pan vs. zoom), quick template switcher popover, and toggleable dashed **A4 Page Break Indicators** (automatically stripped during print/PDF export).
-- **Fine-Grained Controls & Styling**:
-  - **Section & Item Reordering**: Drag-and-drop (`@dnd-kit`) and quick move-up/move-down buttons for both top-level sections and individual entries, plus one-click reset to default order.
-  - **Non-Destructive Visibility**: Hide/show individual items or entire sections from preview & PDF without deleting them, duplicate entries in one click, and rename any section heading.
-  - **Typography & Spacing**: Curated Google Fonts browser across 6 categories (`ATS-Friendly`, `Sans-serif`, `Serif`, `Display`, `Monospace`, `Handwriting`), Font Size (`12–18px`), Line Height (`1.00–2.50rem`), Section Vertical Spacing, Item Vertical Spacing (`0–24px`), and independent per-side page margins (`Top`, `Bottom`, `Left`, `Right`: `0–80px`).
+CV Master provides rich-text editing via **TipTap** (`bold`, `italic`, bullet/ordered lists, links, undo/redo) across **Personal Information** (including profile photo upload `PNG/JPG/WebP ≤ 2 MB`, adjustable size `40–200px`, border radius `0–100px`, LinkedIn, GitHub, portfolio, date of birth, and custom icon fields) plus **12 structured sections**:
 
-### 3. Google Gemini AI Assistant & ATS Review (`/review`)
-- **Inline Editor AI Tools** (powered by `@google/genai` Interactions API):
-  - **Improve Writing**: Refines bullets and summaries with stronger action verbs while preserving HTML tags.
-  - **Fix Typos**: Corrects spelling, grammar, and punctuation in place.
-  - **Customize Tone**: 6 presets — `Shorter`, `Longer`, `More Formal`, `More Informal`, `More Creative`, and `More Technical`.
-- **AI CV Review & ATS Dashboard (`/review`)**:
-  - Evaluates your resume against a target job title and job description (minimum 100 characters).
-  - Displays circular gauges for **Overall Score** and **Job Fit %**, candidate fit level badge, and estimated improvement time.
-  - Organized across 4 tabs: **Overview**, **Detailed Analysis**, **Recommendations** (prioritized), and **Improvements** (interactive checklist).
-- **Offline Local Fallbacks**: When `VITE_GEMINI_API_KEY` is omitted or unreachable, deterministic local adapters keep all writing, translation, import, and review workflows functional.
+| Section | Key Capabilities |
+|---|---|
+| **Summary** | Rich-text professional profile with inline AI refinement tools. |
+| **Work Experience** | Company, position, date range, location, employment type (`Full-time`, `Part-time`, `Freelance`, `Internship`, `Remote`), website, and rich-text impact bullets. |
+| **Projects** | Name, subtitle, date, live/repo URL, summary, and drag-and-drop reorderable technology tags. |
+| **Research** | Paper/project title, role/authors, journal/conference/institution, date, DOI/URL, summary, and research topic tags. |
+| **Education** | Institution, degree, field of study, date range, website, and honors/coursework notes. |
+| **Technical Skills** | Categorized skill groups with reorderable tags and 3 layout modes: `Inline`, `Grid Col` (2 columns), and `Grid Row` (1 column). |
+| **Soft Skills** | Optional grouping, one-click quick suggestions, and reorderable tags. |
+| **Languages** | Proficiency level, certificate (IELTS, TOEIC, DELF, JLPT, etc.), score, issue date, credential URL, and AI-assisted descriptions. |
+| **Certifications** | Credential name, issuer, date, verification URL, and summary. |
+| **Awards** | Title, issuer, date, link, and description. |
+| **Volunteering** | Organization, role, date, location, and contributions. |
+| **Interests** | Hobby title with AI-assisted descriptions and tag suggestions. |
 
-### 4. Bilingual Support (English & Vietnamese)
-- **Decoupled UI & CV Languages**:
-  - **Interface Language (`EN` / `VI`)** defaults to English and controls application chrome (menus, buttons, tooltips, dialogs) without touching resume data.
-  - **CV & AI Language (`EN` / `VI`)** independently controls CV section titles, template labels, and the response language of all AI writing and review tools.
-- **Full-CV AI Translation**: Translate every resume section between English and Vietnamese while preserving formatting, HTML tags, dates, and URLs.
+### Layout, Typography & Canvas Controls
+- **Live A4 Canvas (`794px × 1122.5px`)**: Smooth zoom, pan, recenter, scroll-mode toggle (pan vs. zoom), and toggleable **A4 Page Break Indicators** (automatically stripped from print and exported PDFs).
+- **Drag-and-Drop & Non-Destructive Editing**: Reorder both top-level sections and individual entries via `@dnd-kit` or move-up/move-down buttons, reset section order in one click, rename any section title, duplicate items, and hide/show individual entries or entire sections without deleting data.
+- **Typography & Spacing**: Google Fonts browser across 6 curated categories (`ATS-Friendly`, `Sans-serif`, `Serif`, `Display`, `Monospace`, `Handwriting`), Font Size (`12–18px`), Line Height (`1.00–2.50rem`), Section Vertical Spacing, Item Vertical Spacing (`0–24px`), and independent per-side page margins (`Top`, `Bottom`, `Left`, `Right`: `0–80px`).
 
-### 5. Import, Smart Merge & Modular JSON Workflows
-- **Import CV**:
-  - **CV Master JSON (`.json`)**: Zod-validated backup restoration with choice of **Replace** or **Merge** mode.
-  - **PDF Resume (`.pdf`)**: Text extraction with live preview and structured field mapping.
-  - **Image Resume (`.png`, `.jpg`, `.jpeg`)**: Vision-based extraction with a 6-signal heuristic validator.
-- **Smart CV Merge**: Upload one or multiple `.json` files to fill missing personal info, merge new sections/items, and deduplicate skill keywords without overwriting existing edits—complete with a pre-merge diff preview.
-- **Per-Section JSON Import & Export**: Paste or upload `.json` snippets (with sample templates) directly into any section, or export any individual section as an array or wrapped JSON object (optionally excluding hidden items).
+### AI Writing Assistant & ATS Review (`/review`)
+- **Inline Rich-Text AI Toolbar** (`@google/genai` Interactions API):
+  - **Improve Writing** — Strengthens phrasing with action verbs while preserving HTML tags.
+  - **Fix Typos** — Corrects spelling, grammar, and punctuation in place.
+  - **Customize Tone** — 6 presets: `Shorter`, `Longer`, `More Formal`, `More Informal`, `More Creative`, and `More Technical`.
+- **AI CV Review & ATS Evaluation (`/review`)**:
+  - Analyzes your resume against a target job title and job description (minimum 100 characters).
+  - Visualizes **Overall Score** and **Job Fit %** via SVG gauges alongside a candidate fit badge and estimated improvement time.
+  - Presents actionable insights across 4 tabs: **Overview**, **Detailed Analysis**, **Recommendations**, and **Improvements** (interactive checklist).
+- **Full-CV Translation**: Translates all sections between English and Vietnamese while keeping HTML structure, dates, contact details, and links intact.
+- **Graceful Offline Fallbacks**: If `VITE_GEMINI_API_KEY` is not set or the API is unavailable, deterministic local adapters handle every AI workflow seamlessly.
 
-### 6. Print-Accurate A4 PDF Export & Security
-- **Stateless Chromium PDF Engine**: Renders A4 PDFs with exact fonts, margins, and pagination rules (`break-inside: avoid`, `break-after: avoid`), plus RFC 6266/5987 Unicode `Content-Disposition` filenames and automatic browser-print fallback.
-- **Defense-in-Depth Hardening**:
-  - Strict HTML/XSS sanitization strips `<script>`, `<iframe>`, `<object>`, `<embed>`, inline `on*` handlers, and dangerous URL protocols (`javascript:`, `vbscript:`, `data:text/html`) on both client and server.
-  - SSRF/LFI request guard in the PDF renderer blocks `file://`, `localhost`, and private/cloud-metadata IP ranges.
-- **Responsive & Accessible UI**: Desktop 3-column workspace (`SectionNavRail` + `EditorPanel` + `PreviewCanvas`), mobile `Content / Preview` tab switcher, and persisted Light/Dark theme.
+### Import, Smart Merge & Modular JSON
+- **Import CV**: Restore Zod-validated CVMaster `.json` backups (in **Replace** or **Merge** mode), extract and map text from `.pdf` resumes with live extracted-text preview, or parse resume images (`.png`, `.jpg`, `.jpeg`) gated by a 6-signal heuristic validator.
+- **Smart CV Merge**: Upload one or multiple `.json` files to fill missing personal fields, append new sections/entries, and deduplicate skill tags into your active CV with a live pre-merge diff preview.
+- **Per-Section JSON Import & Export**: Paste or upload `.json` payloads (with sample templates) into any section, or export any single section as an array or wrapped object (with an option to exclude hidden items).
 
 ---
 
 ## Architecture
 
-CV Master uses a **zero-database** architecture:
+CV Master operates with **zero database dependencies**. The stateless Express 5 PDF backend runs transparently across three environments using a single shared application factory ([`server/app.ts`](./server/app.ts)):
 
-```text
-┌─────────────────────────────────────────────────────────────────────────┐
-│                         Browser (React + Vite)                          │
-│  Zustand Stores (localStorage)  •  TipTap Editor  •  Live A4 Preview   │
-│  Gemini AI Client (@google/genai) + Deterministic Offline Fallbacks     │
-└─────────────────────────────┬───────────────────────────────────────────┘
-                              │ POST /api/pdf (HTML or ResumeData JSON)
-                              ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│            Stateless PDF Backend (Express 5 + Zod + Puppeteer)          │
-│  • Local Dev / Preview: Mounted via Vite plugin (server/vitePlugin.ts)  │
-│  • Standalone Node.js:  server/index.ts (serves dist/ + API)            │
-│  • Vercel Serverless:   api/pdf.ts, api/health.ts, api/upload-photo.ts  │
-│  • Rendering Engine:    Local Chrome/Edge or @sparticuz/chromium        │
-└─────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart LR
+    subgraph Browser["Browser Client (React 18 + Vite)"]
+        UI["Workspace & /review UI\n(TipTap • DnD Kit • Tailwind)"]
+        Store["Zustand Stores\n(localStorage persistence)"]
+        AI["Gemini AI Adapter\n(@google/genai + Offline Fallback)"]
+        UI <--> Store
+        UI <--> AI
+    end
+
+    subgraph Backend["Stateless PDF Backend (Express 5 + Zod)"]
+        API["/api/pdf • /api/health • /api/upload-photo"]
+        Norm["HTML Normalizer & Renderer\n(XSS Strip • A4 CSS • RFC 5987)"]
+        PDF["Headless Chromium Engine\n(Local Chrome/Edge or @sparticuz/chromium)"]
+        API --> Norm --> PDF
+    end
+
+    subgraph Runtimes["Deployment Targets"]
+        Vite["Vite Dev / Preview Middleware\n(server/vitePlugin.ts)"]
+        Node["Standalone Node.js Server\n(server/index.ts)"]
+        Vercel["Vercel Serverless Functions\n(api/*.ts + vercel.json)"]
+    end
+
+    UI -- "POST /api/pdf\n(htmlContent or resumeData JSON)" --> API
+    PDF -- "application/pdf binary" --> UI
+    Backend --- Vite
+    Backend --- Node
+    Backend --- Vercel
 ```
 
 ---
@@ -119,14 +140,13 @@ CV Master uses a **zero-database** architecture:
 
 | Layer | Technologies |
 |---|---|
-| **Frontend** | React 18, TypeScript 5.6, Vite 5.4, React Router 6 |
-| **UI & Styling** | Tailwind CSS 3.4, Radix UI Primitives, Lucide React, `cmdk` |
-| **State Management** | Zustand 5 (with `localStorage` persistence) |
-| **Forms & Validation** | React Hook Form 7, Zod 3 |
-| **Rich Text & DnD** | TipTap 2, `@dnd-kit/core`, `@dnd-kit/sortable`, `react-zoom-pan-pinch` |
-| **AI Integration** | Google GenAI SDK (`@google/genai` Interactions API) |
-| **Stateless PDF Backend** | Express 5, `puppeteer-core`, `@sparticuz/chromium`, `tsx` |
-| **Testing** | Vitest 2, Testing Library (`@testing-library/react`), Supertest, jsdom |
+| **Frontend Core** | React `18.3`, TypeScript `5.6`, Vite `5.4`, React Router `6` |
+| **UI & Design System** | Tailwind CSS `3.4`, Radix UI Primitives, Lucide React, `cmdk` |
+| **State & Validation** | Zustand `5`, React Hook Form `7.5`, Zod `3.23` |
+| **Editors & Interaction** | TipTap `2.9`, `@dnd-kit/core`, `@dnd-kit/sortable`, `react-zoom-pan-pinch` |
+| **AI Integration** | Google GenAI SDK (`@google/genai` `2.32`, Interactions API) |
+| **Stateless PDF Engine** | Express `5.3`, `puppeteer-core` `25.17`, `@sparticuz/chromium`, `tsx` |
+| **Testing** | Vitest `2.1`, React Testing Library `16`, Supertest `7.3`, jsdom |
 
 ---
 
@@ -134,48 +154,116 @@ CV Master uses a **zero-database** architecture:
 
 ### Prerequisites
 - **Node.js** `18.x` or later (`20.x+` recommended)
-- **npm** (or compatible package manager)
+- **npm** (or a compatible package manager)
 - *(Optional for local server-side PDF rendering)* Google Chrome, Microsoft Edge, or Chromium installed locally
 
-### Installation
+### Quick Start
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/tnh4522/cv-master.git
-   cd cv-master
-   ```
+```bash
+# 1. Clone the repository
+git clone https://github.com/tnh4522/cv-master.git
+cd cv-master
 
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
+# 2. Install dependencies
+npm install
 
-3. **Configure environment variables (optional)**:
-   Create a `.env.local` file in the project root:
-   ```env
-   VITE_GEMINI_API_KEY=your_google_gemini_api_key
-   VITE_GEMINI_MODEL=gemini-3.8-flash
-   ```
-   > **Note:** No API key is required to run the app. Without `VITE_GEMINI_API_KEY`, CV Master automatically uses built-in local fallbacks for writing tools, translation, and ATS review.
+# 3. Start development server (includes embedded stateless PDF backend)
+npm run dev
+```
 
-4. **Start the development server**:
-   ```bash
-   npm run dev
-   ```
-   Open [http://localhost:5173](http://localhost:5173). The stateless PDF backend routes (`/api/pdf`, `/api/health`, `/api/upload-photo`) are automatically mounted inside Vite's dev server.
+Open **[http://localhost:5173](http://localhost:5173)** in your browser.
+
+To enable live Google Gemini AI features, create a `.env.local` file in the project root:
+
+```env
+VITE_GEMINI_API_KEY=your_google_gemini_api_key
+VITE_GEMINI_MODEL=gemini-3.8-flash
+```
+
+> **Tip:** `VITE_GEMINI_API_KEY` is completely optional. Without it, CV Master automatically falls back to built-in deterministic processors for writing assistance, translation, and ATS scoring.
 
 ### Available Scripts
 
-| Command | Description |
+| Script | Description |
 |---|---|
-| `npm run dev` | Start Vite dev server with embedded stateless PDF backend middleware |
-| `npm run server` | Run standalone Express PDF backend on `http://localhost:3001` |
-| `npm run dev:server` | Run standalone backend in watch mode (`tsx watch`) |
-| `npm run build` | Run TypeScript type check (`tsc -b`) and create production build in `dist/` |
-| `npm start` | Build frontend and launch unified Express server serving `dist/` + PDF API |
-| `npm run preview` | Preview production build with embedded PDF backend middleware |
-| `npm test` | Run the full Vitest test suite once |
-| `npm run test:watch` | Run Vitest in interactive watch mode |
+| `npm run dev` | Start Vite dev server with embedded stateless PDF backend middleware (`/api/*`). |
+| `npm run server` | Run the standalone Express PDF backend on `http://localhost:3001`. |
+| `npm run dev:server` | Run the standalone backend in watch mode via `tsx watch`. |
+| `npm run build` | Type-check (`tsc -b`) and compile production assets into `dist/`. |
+| `npm start` | Build frontend assets and start a single Express server serving both `dist/` and the PDF API. |
+| `npm run preview` | Preview the production Vite build with embedded PDF backend middleware. |
+| `npm test` | Run all Vitest test suites once. |
+| `npm run test:watch` | Run Vitest in interactive watch mode. |
+
+---
+
+## API Reference
+
+All endpoints are stateless, require no database, and are exposed under both `/api/*` and root aliases.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `GET` | `/api/health` *(alias: `/health`)* | Returns service health, `database: "none"`, `stateless: true`, and Chromium availability. |
+| `POST` | `/api/pdf` *(alias: `/pdf`)* | Generates an A4 PDF binary (`application/pdf`) from either `htmlContent` or structured `resumeData` + `pdfSettings` JSON (max body: `15 MB`). |
+| `POST` | `/api/upload-photo` *(alias: `/upload-photo`)* | Validates base64 image Data URLs (`PNG`, `JPEG`, `WebP`, `≤ 2 MB`) and echoes the sanitized URL statelessly. |
+
+### Example: Generate PDF from Structured JSON
+
+```bash
+curl -X POST http://localhost:3001/api/pdf \
+  -H "Content-Type: application/json" \
+  -o resume.pdf \
+  -d '{
+    "resumeData": {
+      "basics": {
+        "name": "Alex Morgan",
+        "title": "Senior Software Engineer",
+        "email": "alex.morgan@example.com"
+      },
+      "summary": {
+        "sectionTitle": "Summary",
+        "content": "<p>Full-stack engineer focused on scalable web systems.</p>"
+      }
+    },
+    "pdfSettings": {
+      "template": "academic-serif",
+      "fontFamily": "Tinos",
+      "itemSpacing": 8,
+      "margin": { "TOP": 24, "BOTTOM": 24, "LEFT": 28, "RIGHT": 28 }
+    },
+    "fileName": "Alex Morgan-Senior Software Engineer.pdf"
+  }'
+```
+
+**Response headers:**
+- `Content-Type: application/pdf`
+- `Content-Disposition: attachment; filename="Alex Morgan-Senior Software Engineer.pdf"; filename*=UTF-8''...`
+- `Cache-Control: no-store, no-cache, must-revalidate`
+
+---
+
+## Environment Variables
+
+Every environment variable is optional:
+
+| Variable | Default | Description |
+|---|---|---|
+| `VITE_GEMINI_API_KEY` | — | Google Gemini API key for `@google/genai` Interactions API features. |
+| `VITE_GEMINI_MODEL` | `gemini-3.8-flash` | Gemini model used for writing tools, translation, and ATS review. |
+| `VITE_GOOGLE_FONTS_API_KEY` | — | Optional Google Fonts API key for dynamic catalog loading (falls back to curated built-in catalog). |
+| `VITE_PDF_API_URL` | `/api/pdf` | Override URL for an external PDF rendering backend. |
+| `VITE_PHOTO_UPLOAD_URL` | — | Optional remote photo upload endpoint (defaults to local base64 Data URL storage). |
+| `PORT` | `3001` | Port for the standalone Express server (`npm run server` / `npm start`). |
+| `PUPPETEER_EXECUTABLE_PATH` | Auto-detected | Explicit Chrome, Edge, or Chromium binary path for local PDF rendering (`CHROME_PATH` and `EDGE_PATH` are also supported). |
+
+---
+
+## Security & Privacy
+
+- **Zero Server Storage**: No database is configured; resumes stay in the user's browser and PDF requests are rendered purely in memory with `Cache-Control: no-store`.
+- **XSS & HTML Sanitization**: Rich-text HTML and export payloads strip `<script>`, `<iframe>`, `<object>`, `<embed>`, inline `on*` event attributes, and unsafe URI schemes (`javascript:`, `vbscript:`, `data:text/html`) on both client and server.
+- **SSRF & LFI Protection**: Headless Chromium subresource interception (`isSafeExternalResourceUrl`) blocks `file://`, `localhost`, loopback, link-local cloud metadata (`169.254.169.254`), and private RFC 1918 networks.
+- **No Hardcoded Secrets**: All API keys are injected strictly through environment variables and `.env.local` is gitignored.
 
 ---
 
@@ -183,118 +271,82 @@ CV Master uses a **zero-database** architecture:
 
 ```text
 cv-master/
-├── api/                          # Vercel serverless function entrypoints
-│   ├── health.ts                 # GET /api/health
-│   ├── pdf.ts                    # POST /api/pdf
-│   └── upload-photo.ts           # POST /api/upload-photo
-├── server/                       # Stateless Express + Puppeteer PDF backend
-│   ├── schemas/
-│   │   └── pdfSchema.ts          # Zod schemas & per-side margin resolver
+├── api/                           # Vercel serverless functions (health, pdf, upload-photo)
+├── server/
+│   ├── schemas/pdfSchema.ts       # Zod payload validation & per-side margin resolver
 │   ├── services/
 │   │   ├── academicSerifHtmlRenderer.ts
-│   │   ├── htmlNormalizer.ts     # A4 CSS, XSS sanitizer, RFC 5987 headers
-│   │   ├── pdfGenerator.ts       # Local Chrome/Edge & @sparticuz/chromium engine
-│   │   └── resumeHtmlRenderer.ts # Server-side ResumeData -> HTML renderer
-│   ├── app.ts                    # Express app factory (zero database)
-│   ├── index.ts                  # Standalone production server entrypoint
-│   └── vitePlugin.ts             # Vite dev/preview middleware plugin
+│   │   ├── htmlNormalizer.ts      # A4 CSS, XSS sanitizer, RFC 5987 Content-Disposition
+│   │   ├── pdfGenerator.ts        # Local Chrome/Edge & @sparticuz/chromium PDF renderer
+│   │   └── resumeHtmlRenderer.ts  # Server-side ResumeData -> HTML renderer
+│   ├── app.ts                     # Shared stateless Express app factory
+│   ├── index.ts                   # Standalone production server (serves dist/ + API)
+│   └── vitePlugin.ts              # Vite dev/preview middleware plugin
 ├── src/
 │   ├── components/
-│   │   ├── controls/             # ControlsSheet, TemplatePicker, FontPicker, DndSections
-│   │   ├── editor/               # BasicsEditor, SummaryEditor, SectionListEditor, RichTextEditor
-│   │   ├── icons/                # Custom SVG & section icons
-│   │   ├── layout/               # Header, CvLanguageSelector
-│   │   ├── modals/               # SectionDialogs, Download, Import, Merge, AI Review, Translate, Section JSON
-│   │   ├── preview/              # PreviewCanvas, ResumeSheet, templates/AcademicSerifTemplate
-│   │   └── ui/                   # Radix UI primitives, form helpers, toast notifications
-│   ├── context/                  # LanguageContext, ThemeContext, DialogContext
-│   ├── lib/                      # i18n dictionaries, templates registry, config & utilities
-│   ├── pages/                    # WorkspacePage (/), ReviewPage (/review)
-│   ├── schemas/                  # Zod schemas for resume, sections, and JSON backups
-│   ├── services/                 # aiService, pdfService, importService, mergeService, sectionJsonService, fontsService, photoService
-│   ├── store/                    # Zustand stores (useResumeStore, usePdfSettingsStore, useReviewStore)
-│   ├── test/                     # Automated Vitest test suites
-│   └── types/                    # Shared TypeScript interfaces
-├── docs/                         # Technical specifications & progress documentation
-├── public/                       # Static assets (logo.svg)
-├── vercel.json                   # Vercel rewrites & serverless function config
-├── vite.config.ts                # Vite & Vitest configuration
-├── tailwind.config.js            # Tailwind CSS configuration
-└── tsconfig.json                 # TypeScript configuration
+│   │   ├── controls/              # ControlsSheet, TemplatePicker, FontPicker, DndSections
+│   │   ├── editor/                # BasicsEditor, SummaryEditor, SectionListEditor, RichTextEditor
+│   │   ├── icons/                 # Custom SVG & section icons
+│   │   ├── layout/                # Header, CvLanguageSelector
+│   │   ├── modals/                # SectionDialogs, Download, Import, Merge, AI Review, Translate, Section JSON
+│   │   ├── preview/               # PreviewCanvas, ResumeSheet, templates/AcademicSerifTemplate
+│   │   └── ui/                    # Radix UI primitives, form wrappers, toast system
+│   ├── context/                   # LanguageContext, ThemeContext, DialogContext
+│   ├── lib/                       # i18n dictionaries, templates registry, config & utilities
+│   ├── pages/                     # WorkspacePage (/), ReviewPage (/review)
+│   ├── schemas/                   # Zod schemas for resume, sections, and backups
+│   ├── services/                  # aiService, pdfService, importService, mergeService, sectionJsonService, fontsService, photoService
+│   ├── store/                     # Zustand stores (useResumeStore, usePdfSettingsStore, useReviewStore)
+│   ├── test/                      # Automated Vitest test suites (8 suites, 77 tests)
+│   └── types/                     # Shared TypeScript definitions
+├── docs/                          # Technical architecture specs & implementation logs
+├── public/                        # Static assets (logo.svg)
+└── vercel.json                    # Vercel rewrites & serverless runtime configuration
 ```
-
----
-
-## Stateless PDF Backend API
-
-The backend requires **no database** and exposes the following endpoints (available under both `/api/*` and root aliases):
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/health` (or `/health`) | Returns service health, stateless/database-free status, and Chromium availability. |
-| `POST` | `/api/pdf` (or `/pdf`) | Renders an A4 PDF binary (`application/pdf`) from either pre-rendered `htmlContent` or structured `resumeData` + `pdfSettings` JSON (max payload `15 MB`). |
-| `POST` | `/api/upload-photo` (or `/upload-photo`) | Validates and echoes base64 image data URLs (`PNG`, `JPEG`, `WebP`, `<= 2 MB`) statelessly. |
-
----
-
-## Environment Variables
-
-All environment variables are optional and can be defined in `.env.local` (for local development) or your hosting provider's environment settings:
-
-| Variable | Required | Default | Description |
-|---|:---:|---|---|
-| `VITE_GEMINI_API_KEY` | No | — | Google Gemini API key for `@google/genai` Interactions API features. |
-| `VITE_GEMINI_MODEL` | No | `gemini-3.8-flash` | Gemini model identifier used for writing tools, translation, and ATS review. |
-| `VITE_GOOGLE_FONTS_API_KEY` | No | — | Optional Google Fonts API key for dynamic catalog fetching (falls back to built-in curated catalog). |
-| `VITE_PDF_API_URL` | No | `/api/pdf` | Override URL for an external PDF rendering endpoint. |
-| `VITE_PHOTO_UPLOAD_URL` | No | — | Optional remote photo upload endpoint (defaults to local base64 Data URL persistence). |
-| `PORT` | No | `3001` | Port used by the standalone Express backend (`npm run server` / `npm start`). |
-| `PUPPETEER_EXECUTABLE_PATH` | No | Auto-detected | Explicit path to Chrome, Edge, or Chromium binary for local headless PDF generation (`CHROME_PATH` and `EDGE_PATH` are also checked). |
 
 ---
 
 ## Testing
 
-Run the full automated test suite with Vitest:
+Run the full automated test suite (currently **8 test files / 77 passing tests**, including end-to-end Headless Chromium PDF generation):
 
 ```bash
-# Run all tests once
 npm test
-
-# Watch mode
-npm run test:watch
 ```
 
-### Test Suites (`src/test/`)
-- **`phase2.test.tsx`**: Zustand stores, Zod validation schemas, `localStorage` hydration, legacy DOB deduplication, custom fields, and `ResumeSheet` rendering.
-- **`phase3.test.tsx`**: PDF/Image/JSON import workflows, 6-signal image heuristic validator, profile photo validation, and Smart CV Merge.
-- **`phase4.test.tsx`**: Gemini AI service adapter, 6 tone presets, empty-resume guard clauses, `/review` dashboard, full-CV translation, and independent UI vs. CV language handling.
-- **`phase5.test.tsx`**: Full CRUD across all sections (`experience` through `research`, `softSkills`, `interests`), responsive desktop/mobile layouts, theme persistence, A4 page-break rendering & stripping, offline resilience, XSS sanitization, and UI language switching.
-- **`dnd-sections.test.tsx`**: Section drag-and-drop/button reordering, reset order, and per-section item reordering.
-- **`section-json.test.tsx`**: Modular per-section JSON parsing, sample loading, validation errors, and array/wrapped JSON export.
-- **`templates.test.tsx`**: Standard ATS vs. Classic Academic Serif switching, handle-only social links, item vertical spacing (`0–24px`), client/server HTML parity, and XSS safety.
-- **`pdf-backend.test.tsx`**: Stateless Express API endpoints (`/api/health`, `/api/pdf`, `/api/upload-photo`), HTML normalization, RFC 5987 Unicode filenames, SSRF/LFI URL blocking, and headless Chromium A4 PDF generation.
+| Test Suite | Coverage |
+|---|---|
+| `phase2.test.tsx` | Zustand stores, Zod schemas, `localStorage` persistence, legacy DOB deduplication, custom fields, and `ResumeSheet` rendering. |
+| `phase3.test.tsx` | PDF/Image/JSON import workflows, 6-signal image heuristic validator, photo validation, and Smart CV Merge. |
+| `phase4.test.tsx` | Gemini AI adapter, 6 tone presets, empty-resume guard clauses, `/review` dashboard, full-CV translation, and independent UI vs. CV languages. |
+| `phase5.test.tsx` | Full CRUD lifecycle across all sections (`research`, `softSkills`, `interests`, etc.), desktop/mobile responsiveness, theme persistence, A4 pagination & stripping, offline resilience, XSS sanitization, and UI language switching. |
+| `dnd-sections.test.tsx` | Drag-and-drop & button-based reordering for sections and items, plus order reset. |
+| `section-json.test.tsx` | Modular per-section JSON parsing, sample templates, error handling, and array/wrapped JSON exports. |
+| `templates.test.tsx` | Standard ATS vs. Classic Academic switching, handle-only social links, item vertical spacing (`0–24px`), client/server HTML parity, and XSS hardening. |
+| `pdf-backend.test.tsx` | Stateless Express routes (`/api/health`, `/api/pdf`, `/api/upload-photo`), HTML normalization, RFC 5987 Unicode filenames, SSRF/LFI blocking, and real Chromium A4 PDF binary output. |
 
 ---
 
 ## Deployment
 
-### Deploying to Vercel
+### Vercel (Recommended)
 
-CV Master includes a preconfigured [`vercel.json`](./vercel.json) and serverless functions under [`api/`](./api/):
+CV Master ships with [`vercel.json`](./vercel.json) and serverless functions under [`api/`](./api/) preconfigured for `@sparticuz/chromium` (`maxDuration: 60s`).
 
-1. Push the repository to GitHub and import it in [Vercel](https://vercel.com/).
-2. Configure optional environment variables (such as `VITE_GEMINI_API_KEY`) in the Vercel project settings.
-3. Deploy — Vercel builds the Vite frontend and deploys `/api/pdf`, `/api/health`, and `/api/upload-photo` automatically using `@sparticuz/chromium` with a `60s` max duration.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/tnh4522/cv-master)
 
-### Self-Hosting (Single Node.js Server)
+1. Import the repository into [Vercel](https://vercel.com/).
+2. Optionally configure `VITE_GEMINI_API_KEY` in **Project Settings → Environment Variables**.
+3. Deploy — Vite builds the SPA and Vercel deploys `/api/pdf`, `/api/health`, and `/api/upload-photo` automatically.
+
+### Self-Hosted Node.js
 
 ```bash
 npm install
 npm start
 ```
 
-This builds `dist/` and starts the Express server serving both the SPA frontend and the stateless PDF API on `http://localhost:3001` (configurable via `PORT`).
+Builds the frontend to `dist/` and starts a unified Express server serving both the SPA and the stateless PDF API on `http://localhost:3001` (override with `PORT`).
 
 ---
 
@@ -302,15 +354,17 @@ This builds `dist/` and starts the Express server serving both the SPA frontend 
 
 Contributions, bug reports, and feature requests are welcome:
 
-1. Fork the repository.
-2. Create a feature branch (`git checkout -b feat/your-feature`).
-3. Make your changes and add/update tests.
-4. Verify the build and tests pass (`npm run build && npm test`).
-5. Commit using [Conventional Commits](https://www.conventionalcommits.org/) (`git commit -m "feat: add your feature"`).
-6. Push your branch and open a Pull Request.
+1. Fork the repository and create a branch (`git checkout -b feat/your-feature`).
+2. Make your changes and add or update tests under `src/test/`.
+3. Verify the build and test suite pass:
+   ```bash
+   npm run build && npm test
+   ```
+4. Commit using [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `refactor:`).
+5. Push your branch and open a Pull Request.
 
 ---
 
 ## License
 
-This project is open-source and available under the **MIT License**.
+Released under the **MIT License**. Free for personal and commercial use.
