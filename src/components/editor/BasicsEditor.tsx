@@ -451,7 +451,7 @@ export function BasicsEditor() {
           )}
         </div>
 
-        {/* 1. Mail & SDT */}
+        {/* 1. Email & Phone */}
         <div className="space-y-1.5">
           <Label htmlFor="basics-email">{t('basics.email')}</Label>
           <Input
@@ -488,7 +488,7 @@ export function BasicsEditor() {
           />
         </div>
 
-        {/* 2. Ngày sinh & Địa chỉ */}
+        {/* 2. Date of Birth & Location */}
         <div className="space-y-1.5">
           <Label htmlFor="basics-date-of-birth">{t('basics.dateOfBirth')}</Label>
           <Input

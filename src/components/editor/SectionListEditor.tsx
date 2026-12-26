@@ -220,7 +220,7 @@ function SortableItemCard({
           className="h-8 w-8 text-muted-foreground hover:text-foreground disabled:opacity-20 disabled:pointer-events-none"
           disabled={index === 0}
           onClick={onMoveUp}
-          tooltipContent={t('common.moveUp') || 'Di chuyển lên'}
+          tooltipContent={t('common.moveUp') || 'Move up'}
         >
           <ChevronUp className="h-4 w-4" />
         </Button>
@@ -231,7 +231,7 @@ function SortableItemCard({
           className="h-8 w-8 text-muted-foreground hover:text-foreground disabled:opacity-20 disabled:pointer-events-none"
           disabled={index === total - 1}
           onClick={onMoveDown}
-          tooltipContent={t('common.moveDown') || 'Di chuyển xuống'}
+          tooltipContent={t('common.moveDown') || 'Move down'}
         >
           <ChevronDown className="h-4 w-4" />
         </Button>
@@ -255,11 +255,11 @@ function SortableItemCard({
             </DropdownMenuItem>
             <DropdownMenuItem onClick={onMoveUp} disabled={index === 0}>
               <ChevronUp className="mr-2 h-3.5 w-3.5" />
-              <span>{t('common.moveUp') || 'Di chuyển lên'}</span>
+              <span>{t('common.moveUp') || 'Move up'}</span>
             </DropdownMenuItem>
             <DropdownMenuItem onClick={onMoveDown} disabled={index === total - 1}>
               <ChevronDown className="mr-2 h-3.5 w-3.5" />
-              <span>{t('common.moveDown') || 'Di chuyển xuống'}</span>
+              <span>{t('common.moveDown') || 'Move down'}</span>
             </DropdownMenuItem>
             <DropdownMenuItem onClick={onDuplicate}>
               <Copy className="mr-2 h-3.5 w-3.5" />
@@ -533,7 +533,7 @@ export function SectionListEditor({ sectionKey }: SectionListEditorProps) {
           onClick={() => setIsJsonDialogOpen(true)}
         >
           <Code2 className="h-3.5 w-3.5" />
-          <span>{t('common.addItemsViaJson') || 'Thêm bằng JSON'}</span>
+          <span>{t('common.addItemsViaJson') || 'Add with JSON'}</span>
         </Button>
       </div>
 

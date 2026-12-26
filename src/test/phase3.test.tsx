@@ -245,17 +245,17 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
   it('imports a real-world CVMaster JSON backup via ImportDialog without losing Summary or sectionTitles', async () => {
     const userCvJson = {
       basics: {
-        name: 'Trần Ngọc Huy',
+        name: 'Alex Morgan',
         title: 'Information Technology Engineer',
-        email: 'tnh2045@gmail.com',
-        linkedin: 'https://www.linkedin.com/in/tran-huy-183ba1194/',
-        website: 'https://huytran-4522.vercel.app/',
-        phone: { value: '0777 408 164', breakAfter: true },
-        location: { value: 'Hoa Khanh, Da Nang', breakAfter: true },
+        email: 'alex.morgan@example.com',
+        linkedin: 'https://www.linkedin.com/in/alex-morgan-dev/',
+        website: 'https://alexmorgan.example.com/',
+        phone: { value: '+1 (555) 408-1640', breakAfter: true },
+        location: { value: 'San Francisco, CA', breakAfter: true },
         customFields: [],
         alignment: 'start',
         photo: {
-          url: 'https://res.cloudinary.com/daswys0i8/image/upload/v1792735129/profile-photos/ywakiddjw0ivqnffddyi.jpg',
+          url: 'https://example.com/profile-photos/alex-morgan.jpg',
           size: 100,
           borderRadius: 4,
           visible: true,
@@ -264,26 +264,26 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
       summary: {
         sectionTitle: 'Professional Summary',
         content:
-          '<p>Information Technology Engineer with a Very Good degree classification (GPA: 8.39/10) and over two years of experience developing and troubleshooting enterprise software at a French technology company.</p>',
+          '<p>Information Technology Engineer with honors (GPA: 3.85/4.0) and over two years of experience developing and troubleshooting enterprise software platforms.</p>',
       },
       experience: [
         {
-          name: 'Lundi Matin Groupe (France)',
+          name: 'Northstar Systems',
           position: 'Full-Stack Developer',
           dateRange: '03/2024 – 10/2026',
-          location: 'Da Nang, Vietnam',
+          location: 'San Francisco, CA',
           employmentType: 'Full-time',
           website: '',
           summary:
-            '<ul><li>Developed, maintained, and troubleshot ERP, CRM, and e-commerce systems used by customers in France.</li></ul>',
+            '<ul><li>Developed, maintained, and troubleshot ERP, CRM, and e-commerce systems used by enterprise customers.</li></ul>',
           id: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
         },
         {
           id: 'b2c3d4e5-f6a7-8901-bcde-f23456789012',
-          name: 'Tekup JSC',
+          name: 'PixelCraft Studio',
           position: 'Front-End Developer Intern',
           dateRange: '05/2023 – 07/2023',
-          location: 'Da Nang, Vietnam',
+          location: 'San Francisco, CA',
           employmentType: 'Internship',
           website: '',
           summary: '<ul><li>Built responsive websites for clients.</li></ul>',
@@ -295,19 +295,19 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
           name: 'Network Quest – Networking Practice Platform',
           description: 'Personal Project – Networking',
           date: '2024',
-          website: 'https://network-quest-omega.vercel.app/',
+          website: 'https://network-quest.example.com/',
           summary: '<ul><li>Developed a web application for networking.</li></ul>',
           keywords: ['Recharts', 'Next.js 16', 'React 19', 'TypeScript'],
         },
       ],
       education: [
         {
-          name: 'The University of Danang – University of Science and Technology',
-          degree: 'Engineer’s Degree',
+          name: 'State University of Science and Technology',
+          degree: 'Bachelor of Engineering',
           studyField: 'Information Technology',
           date: '09/2020 – 09/2025',
           website: '',
-          summary: '<p>Very Good degree classification | GPA: 8.39/10</p>',
+          summary: '<p>Honors Classification | GPA: 3.85/4.0</p>',
           id: 'b8c9d0e1-f2a3-4567-8901-890123456789',
         },
       ],
@@ -322,7 +322,7 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
         {
           id: 'b2b2b2b2-c3c3-4d4d-8e5e-f6f6f6f6f6f6',
           name: 'English',
-          level: 'Basic to Intermediate (TOEIC 510)',
+          level: 'Fluent',
         },
         {
           id: 'dca640d6-e4c1-4fc3-b99e-05b3f8fc4feb',
@@ -332,18 +332,18 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
       ],
       certifications: [
         {
-          name: 'TOEIC – Test of English for International Communication',
-          issuer: 'IIG Vietnam',
-          date: '01/2025 - 01/2027',
+          name: 'AWS Certified Cloud Practitioner',
+          issuer: 'Amazon Web Services',
+          date: '01/2025 - 01/2028',
           website: '',
-          summary: '<p>Score: 510/990</p>',
+          summary: '<p>Cloud architecture & security fundamentals</p>',
           id: 'b3c07945-d010-4f7f-a65e-3baef82e24b4',
         },
       ],
       awards: [
         {
-          name: 'First Prize – DUT Hackathon',
-          issuer: 'KMS Technology',
+          name: 'First Prize – Annual Engineering Hackathon',
+          issuer: 'Tech Community Foundation',
           date: '02/2023',
           website: '',
           summary: '',
@@ -352,10 +352,10 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
       ],
       volunteering: [
         {
-          name: 'The University of Danang Summer Volunteer Campaign 2022',
+          name: 'University Summer Volunteer Campaign 2022',
           position: 'Volunteer',
           date: '07/2022',
-          location: 'Da Nang, Vietnam',
+          location: 'San Francisco, CA',
           summary: '<p>Actively participated in the campaign.</p>',
           id: 'd8e2f3a4-1b5c-4d6e-8f7a-8b9c0d1e2f3a',
         },
@@ -372,7 +372,7 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
         volunteering: 'Volunteer Experience',
       },
       pdfSettings: {
-        fontFamily: 'Be Vietnam Pro',
+        fontFamily: 'Inter',
         fontSize: 14,
         fontCategory: 'sans-serif',
         lineHeight: 6,
@@ -408,7 +408,7 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
       </div>
     );
 
-    const jsonFile = new File([JSON.stringify(userCvJson)], 'tran-ngoc-huy-cv.json', {
+    const jsonFile = new File([JSON.stringify(userCvJson)], 'alex-morgan-cv.json', {
       type: 'application/json',
     });
 
@@ -427,7 +427,7 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
 
     await waitFor(() => {
       expect(useResumeStore.getState().resumeData.basics.name).toBe(
-        'Trần Ngọc Huy'
+        'Alex Morgan'
       );
     });
 
@@ -435,31 +435,31 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
     await new Promise((r) => setTimeout(r, 300));
 
     const state = useResumeStore.getState();
-    expect(state.resumeData.summary.content).toContain('GPA: 8.39/10');
+    expect(state.resumeData.summary.content).toContain('GPA: 3.85/4.0');
     expect(state.resumeData.sectionTitles.summary).toBe('Professional Summary');
     expect(state.resumeData.sectionTitles.interests).toBe('Interests');
     expect(state.hiddenItemIds).toContain('b2c3d4e5-f6a7-8901-bcde-f23456789012');
     expect(usePdfSettingsStore.getState().pdfSettings.fontFamily).toBe(
-      'Be Vietnam Pro'
+      'Inter'
     );
-    expect(screen.getByText('Lundi Matin Groupe (France)')).toBeInTheDocument();
-    expect(screen.queryByText('Tekup JSC')).not.toBeInTheDocument();
+    expect(screen.getByText('Northstar Systems')).toBeInTheDocument();
+    expect(screen.queryByText('PixelCraft Studio')).not.toBeInTheDocument();
   });
 
   it('merges missing sections, items, and fields from uploaded CV (JSON) into the currently edited CV without overwriting existing edits', async () => {
     const store = useResumeStore.getState();
 
-    // 1. Set up the currently edited CV ("edit gốc đang edit") with some fields filled and some missing
+    // 1. Set up the currently edited CV with some fields filled and some missing
     store.setResumeData({
       ...store.resumeData,
       basics: {
         ...store.resumeData.basics,
-        name: 'Trần Ngọc Huy',
+        name: 'Alex Morgan',
         title: 'IT Engineer',
-        email: 'tnh2045@gmail.com',
+        email: 'alex.morgan@example.com',
         linkedin: '', // missing in current CV
         website: '', // missing in current CV
-        phone: { value: '0777 408 164', breakAfter: false },
+        phone: { value: '+1 (555) 408-1640', breakAfter: false },
         location: { value: '', breakAfter: false }, // missing in current CV
         dateOfBirth: { value: '', breakAfter: false }, // missing in current CV
         customFields: [
@@ -484,7 +484,7 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
       experience: [
         {
           id: 'exp-1',
-          name: 'Lundi Matin Groupe',
+          name: 'Northstar Systems',
           position: 'Full-Stack Developer',
           dateRange: '03/2024 – 10/2026',
           location: '', // missing in current item
@@ -524,12 +524,12 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
         name: 'Different Name Should Not Overwrite',
         title: 'Different Title Should Not Overwrite',
         email: 'other@example.com',
-        linkedin: 'https://linkedin.com/in/tran-huy',
-        website: 'https://huytran.dev',
-        location: { value: 'Da Nang, Vietnam', breakAfter: true },
-        dateOfBirth: { value: '20/04/2002', breakAfter: false },
+        linkedin: 'https://linkedin.com/in/alex-morgan',
+        website: 'https://alexmorgan.dev',
+        location: { value: 'San Francisco, CA', breakAfter: true },
+        dateOfBirth: { value: '20/04/1998', breakAfter: false },
         photo: {
-          url: 'https://example.com/huy.jpg',
+          url: 'https://example.com/alex.jpg',
           size: 110,
           borderRadius: 8,
           visible: true,
@@ -539,13 +539,13 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
             id: 'cf-gh',
             name: 'GitHub',
             iconName: 'github',
-            value: 'https://github.com/tranhuy',
+            value: 'https://github.com/alexmorgan',
           },
           {
             id: 'cf-gl',
             name: 'GitLab',
             iconName: 'link',
-            value: 'https://gitlab.com/tranhuy',
+            value: 'https://gitlab.com/alexmorgan',
           },
         ],
       },
@@ -556,22 +556,22 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
       experience: [
         {
           id: 'exp-inc-1',
-          name: 'Lundi Matin Groupe',
+          name: 'Northstar Systems',
           position: 'Full-Stack Developer',
           dateRange: '03/2024 – 10/2026',
-          location: 'Da Nang, Vietnam',
+          location: 'San Francisco, CA',
           employmentType: 'Contract', // should NOT overwrite 'Full-time'
-          website: 'https://lundimatin.fr',
+          website: 'https://northstar.example.com',
           summary: '<ul><li>Built ERP & CRM modules.</li></ul>',
         },
         {
           id: 'exp-inc-2',
-          name: 'Tekup JSC',
+          name: 'PixelCraft Studio',
           position: 'Frontend Intern',
           dateRange: '05/2023 – 07/2023',
-          location: 'Da Nang',
+          location: 'San Francisco',
           employmentType: 'Internship',
-          website: 'https://tekup.vn',
+          website: 'https://pixelcraft.example.com',
           summary: '<p>Developed client web apps.</p>',
         },
       ],
@@ -611,18 +611,18 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
       certifications: [
         {
           id: 'cert-1',
-          name: 'TOEIC 510',
-          issuer: 'IIG Vietnam',
+          name: 'AWS Solutions Architect',
+          issuer: 'Amazon Web Services',
           date: '2025',
           website: '',
-          summary: '<p>Listening & Reading</p>',
+          summary: '<p>Cloud architecture certification</p>',
         },
       ],
       awards: [
         {
           id: 'aw-1',
-          name: 'First Prize – DUT Hackathon',
-          issuer: 'KMS Technology',
+          name: 'First Prize – Engineering Hackathon',
+          issuer: 'Tech Foundation',
           date: '02/2023',
           website: '',
           summary: '',
@@ -662,22 +662,22 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
     const merged = useResumeStore.getState().resumeData;
 
     // Existing basics fields preserved
-    expect(merged.basics.name).toBe('Trần Ngọc Huy');
+    expect(merged.basics.name).toBe('Alex Morgan');
     expect(merged.basics.title).toBe('IT Engineer');
-    expect(merged.basics.email).toBe('tnh2045@gmail.com');
-    expect(merged.basics.phone.value).toBe('0777 408 164');
+    expect(merged.basics.email).toBe('alex.morgan@example.com');
+    expect(merged.basics.phone.value).toBe('+1 (555) 408-1640');
 
     // Missing basics fields filled from incoming JSON
-    expect(merged.basics.linkedin).toBe('https://linkedin.com/in/tran-huy');
-    expect(merged.basics.website).toBe('https://huytran.dev');
-    expect(merged.basics.location.value).toBe('Da Nang, Vietnam');
-    expect(merged.basics.dateOfBirth?.value).toBe('20/04/2002');
-    expect(merged.basics.photo.url).toBe('https://example.com/huy.jpg');
+    expect(merged.basics.linkedin).toBe('https://linkedin.com/in/alex-morgan');
+    expect(merged.basics.website).toBe('https://alexmorgan.dev');
+    expect(merged.basics.location.value).toBe('San Francisco, CA');
+    expect(merged.basics.dateOfBirth?.value).toBe('20/04/1998');
+    expect(merged.basics.photo.url).toBe('https://example.com/alex.jpg');
 
     // Custom fields: existing GitHub had its missing value filled, and new GitLab was added
     expect(merged.basics.customFields).toHaveLength(2);
     expect(merged.basics.customFields[0].value).toBe(
-      'https://github.com/tranhuy'
+      'https://github.com/alexmorgan'
     );
     expect(merged.basics.customFields[1].name).toBe('GitLab');
 
@@ -686,14 +686,14 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
       'Current custom summary that must not be overwritten.'
     );
 
-    // Experience: existing Lundi Matin Groupe had missing location, website, summary filled, while keeping employmentType 'Full-time'; new Tekup JSC added
+    // Experience: existing Northstar Systems had missing location, website, summary filled, while keeping employmentType 'Full-time'; new PixelCraft Studio added
     expect(merged.experience).toHaveLength(2);
-    expect(merged.experience[0].name).toBe('Lundi Matin Groupe');
+    expect(merged.experience[0].name).toBe('Northstar Systems');
     expect(merged.experience[0].employmentType).toBe('Full-time');
-    expect(merged.experience[0].location).toBe('Da Nang, Vietnam');
-    expect(merged.experience[0].website).toBe('https://lundimatin.fr');
+    expect(merged.experience[0].location).toBe('San Francisco, CA');
+    expect(merged.experience[0].website).toBe('https://northstar.example.com');
     expect(merged.experience[0].summary).toContain('Built ERP & CRM modules.');
-    expect(merged.experience[1].name).toBe('Tekup JSC');
+    expect(merged.experience[1].name).toBe('PixelCraft Studio');
 
     // Skills: Frontend keywords deduplicated & merged, Networking category added
     expect(merged.skills).toHaveLength(2);
@@ -724,25 +724,25 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
   it('migrates and strips legacy DOB custom fields during JSON parse and CV merge', () => {
     const parsedIncoming = parseCvJsonForMerge({
       basics: {
-        name: 'Trần Ngọc Huy',
+        name: 'Alex Morgan',
         customFields: [
           {
             id: 'cf-dob-legacy',
-            name: 'Ngày sinh',
+            name: 'Date of Birth',
             iconName: 'link',
-            value: '04/05/2002',
+            value: '04/05/1998',
           },
           {
             id: 'cf-gh',
             name: 'GitHub',
             iconName: 'github',
-            value: 'https://github.com/tranhuy',
+            value: 'https://github.com/alexmorgan',
           },
         ],
       },
     });
 
-    expect(parsedIncoming.basics?.dateOfBirth?.value).toBe('04/05/2002');
+    expect(parsedIncoming.basics?.dateOfBirth?.value).toBe('04/05/1998');
     expect(parsedIncoming.basics?.customFields).toHaveLength(1);
     expect(parsedIncoming.basics?.customFields[0].name).toBe('GitHub');
 
@@ -751,7 +751,7 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
       ...store.resumeData,
       basics: {
         ...store.resumeData.basics,
-        dateOfBirth: { value: '04/05/2002', breakAfter: false },
+        dateOfBirth: { value: '04/05/1998', breakAfter: false },
         customFields: [],
       },
     });
@@ -759,19 +759,19 @@ describe('Phase 3 Import & Export — PDF, Image, JSON & Profile Photo Adapters'
     const mergeRes = store.mergeResumeData({
       basics: {
         ...store.resumeData.basics,
-        dateOfBirth: { value: '04/05/2002', breakAfter: false },
+        dateOfBirth: { value: '04/05/1998', breakAfter: false },
         customFields: [
           {
             id: 'cf-dob-incoming',
-            name: 'Ngày sinh',
+            name: 'DOB',
             iconName: 'link',
-            value: '04/05/2002',
+            value: '04/05/1998',
           },
         ],
       },
     });
 
-    expect(mergeRes.mergedData.basics.dateOfBirth?.value).toBe('04/05/2002');
+    expect(mergeRes.mergedData.basics.dateOfBirth?.value).toBe('04/05/1998');
     expect(mergeRes.mergedData.basics.customFields).toHaveLength(0);
   });
 });

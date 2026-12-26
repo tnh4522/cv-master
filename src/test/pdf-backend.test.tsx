@@ -96,33 +96,33 @@ describe('Stateless PDF Export Backend (Zero Database)', () => {
 
   it('normalizes HTML, strips executable XSS tags, and formats Unicode Content-Disposition headers', () => {
     const dirtyHtml =
-      '<div class="resume-sheet" onclick="evil()"><script>alert(1)</script><h1>Trần Ngọc Huy</h1><a href="javascript:alert(2)">Link</a></div>';
+      '<div class="resume-sheet" onclick="evil()"><script>alert(1)</script><h1>José García</h1><a href="javascript:alert(2)">Link</a></div>';
     const cleaned = stripExecutableHtmlTags(dirtyHtml);
     expect(cleaned).not.toContain('<script');
     expect(cleaned).not.toContain('onclick=');
     expect(cleaned).not.toContain('javascript:');
-    expect(cleaned).toContain('Trần Ngọc Huy');
+    expect(cleaned).toContain('José García');
 
     const normalized = normalizeResumeHtmlForPdf(dirtyHtml, {
       margins: { top: 24, bottom: 28, left: 32, right: 36 },
-      fontFamily: 'Be Vietnam Pro',
-      title: 'Trần Ngọc Huy - CV',
+      fontFamily: 'Work Sans',
+      title: 'José García - CV',
     });
 
     expect(normalized).toContain('<!DOCTYPE html>');
     expect(normalized).toContain('size: A4 portrait');
     expect(normalized).toContain('margin: 24px 0 28px 0');
     expect(normalized).toContain('padding: 0 36px 0 32px !important');
-    expect(normalized).toContain('Be%20Vietnam%20Pro');
+    expect(normalized).toContain('Work%20Sans');
 
     const header = buildContentDispositionHeader(
-      'Trần Ngọc Huy-Information Technology Engineer.pdf'
+      'José García-Software Engineer.pdf'
     );
     expect(header).toContain(
-      'filename="Tran Ngoc Huy-Information Technology Engineer.pdf"'
+      'filename="Jose Garcia-Software Engineer.pdf"'
     );
     expect(header).toContain(
-      "filename*=UTF-8''Tr%E1%BA%A7n%20Ng%E1%BB%8Dc%20Huy-Information%20Technology%20Engineer.pdf"
+      "filename*=UTF-8''Jos%C3%A9%20Garc%C3%ADa-Software%20Engineer.pdf"
     );
     expect(sanitizePdfFilename('My:CV*File?.pdf')).toBe('My-CV-File-.pdf');
   });
@@ -157,22 +157,22 @@ describe('Stateless PDF Export Backend (Zero Database)', () => {
         ...DEFAULT_RESUME_DATA,
         basics: {
           ...DEFAULT_RESUME_DATA.basics,
-          name: 'Trần Ngọc Huy',
+          name: 'Alex Morgan',
           title: 'Full-Stack Engineer',
-          email: 'tnh2045@gmail.com',
+          email: 'alex.morgan@example.com',
         },
       },
       pdfSettings: {
         ...DEFAULT_PDF_SETTINGS,
-        fontFamily: 'Be Vietnam Pro',
+        fontFamily: 'Work Sans',
       },
     });
 
     expect(html).toContain('<!DOCTYPE html>');
-    expect(html).toContain('Trần Ngọc Huy');
+    expect(html).toContain('Alex Morgan');
     expect(html).toContain('Full-Stack Engineer');
     expect(html).toContain('TechNova Solutions');
-    expect(html).toContain('Be Vietnam Pro');
+    expect(html).toContain('Work Sans');
   });
 
   it('handles GET /api/health, POST /api/pdf, POST /pdf, and POST /api/upload-photo statelessly', async () => {
@@ -194,21 +194,21 @@ describe('Stateless PDF Export Backend (Zero Database)', () => {
     const pdfRes = await request(app)
       .post('/api/pdf')
       .send({
-        htmlContent: '<div class="resume-sheet"><h1>Trần Ngọc Huy</h1></div>',
-        fileName: 'Trần Ngọc Huy-Engineer.pdf',
+        htmlContent: '<div class="resume-sheet"><h1>José García</h1></div>',
+        fileName: 'José García-Engineer.pdf',
         margin: { VALUE: 20, TOP: 18, BOTTOM: 18, LEFT: 22, RIGHT: 22 },
       });
 
     expect(pdfRes.status).toBe(200);
     expect(pdfRes.headers['content-type']).toContain('application/pdf');
     expect(pdfRes.headers['content-disposition']).toContain(
-      'filename="Tran Ngoc Huy-Engineer.pdf"'
+      'filename="Jose Garcia-Engineer.pdf"'
     );
     expect(Buffer.from(pdfRes.body).toString('utf-8')).toContain('%PDF-1.4');
     expect(rendererSpy).toHaveBeenCalledWith(
       expect.objectContaining({
         margins: { top: 18, bottom: 18, left: 22, right: 22 },
-        title: 'Trần Ngọc Huy-Engineer',
+        title: 'José García-Engineer',
       })
     );
 
@@ -290,12 +290,12 @@ describe('Stateless PDF Export Backend (Zero Database)', () => {
     const createObjectUrlSpy = vi.spyOn(URL, 'createObjectURL');
     const sheetDiv = document.createElement('div');
     sheetDiv.className = 'resume-sheet';
-    sheetDiv.innerHTML = '<h1>Trần Ngọc Huy</h1>';
+    sheetDiv.innerHTML = '<h1>Alex Morgan</h1>';
 
     await exportResumeToPdf({
       resumeSheetElement: sheetDiv,
       pdfSettings: DEFAULT_PDF_SETTINGS,
-      fileName: 'Trần Ngọc Huy-Engineer.pdf',
+      fileName: 'Alex Morgan-Engineer.pdf',
       apiUrl: 'http://localhost:3001/api/pdf',
     });
 

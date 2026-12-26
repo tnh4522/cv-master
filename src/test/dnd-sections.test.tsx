@@ -17,11 +17,11 @@ describe('DndSections and Section Ordering', () => {
     render(<DndSections />);
     expect(screen.getByText('Summary')).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: /Reset Section Order|Khôi phục thứ tự mặc định/i })
+      screen.getByRole('button', { name: /Reset Section Order/i })
     ).toBeInTheDocument();
 
-    const upButtons = screen.getAllByRole('button', { name: /Move up|Di chuyển.*lên/i });
-    const downButtons = screen.getAllByRole('button', { name: /Move down|Di chuyển.*xuống/i });
+    const upButtons = screen.getAllByRole('button', { name: /Move up/i });
+    const downButtons = screen.getAllByRole('button', { name: /Move down/i });
     expect(upButtons.length).toBe(DEFAULT_SECTION_ORDER.length);
     expect(downButtons.length).toBe(DEFAULT_SECTION_ORDER.length);
 
@@ -33,7 +33,7 @@ describe('DndSections and Section Ordering', () => {
 
   it('moves a section down when clicking the down button', () => {
     render(<DndSections />);
-    const downButtons = screen.getAllByRole('button', { name: /Move down|Di chuyển.*xuống/i });
+    const downButtons = screen.getAllByRole('button', { name: /Move down/i });
 
     // Click down on the first item ('Summary')
     fireEvent.click(downButtons[0]);
@@ -45,7 +45,7 @@ describe('DndSections and Section Ordering', () => {
 
   it('moves a section up when clicking the up button', () => {
     render(<DndSections />);
-    const upButtons = screen.getAllByRole('button', { name: /Move up|Di chuyển.*lên/i });
+    const upButtons = screen.getAllByRole('button', { name: /Move up/i });
 
     // Click up on the second item ('Experience')
     fireEvent.click(upButtons[1]);
@@ -57,13 +57,13 @@ describe('DndSections and Section Ordering', () => {
 
   it('resets section order to default when clicking reset button', () => {
     render(<DndSections />);
-    const downButtons = screen.getAllByRole('button', { name: /Move down|Di chuyển.*xuống/i });
+    const downButtons = screen.getAllByRole('button', { name: /Move down/i });
     fireEvent.click(downButtons[0]);
 
     expect(useResumeStore.getState().sectionOrder[0]).toBe('experience');
 
     const resetBtn = screen.getByRole('button', {
-      name: /Reset Section Order|Khôi phục thứ tự mặc định/i,
+      name: /Reset Section Order/i,
     });
     fireEvent.click(resetBtn);
 
@@ -140,8 +140,8 @@ describe('SectionListEditor Item Reordering', () => {
     expect(screen.getByText('Networking')).toBeInTheDocument();
     expect(screen.getByText('Open Source')).toBeInTheDocument();
 
-    const upButtons = screen.getAllByRole('button', { name: /Move up|Di chuyển.*lên/i });
-    const downButtons = screen.getAllByRole('button', { name: /Move down|Di chuyển.*xuống/i });
+    const upButtons = screen.getAllByRole('button', { name: /Move up/i });
+    const downButtons = screen.getAllByRole('button', { name: /Move down/i });
 
     expect(upButtons.length).toBe(3);
     expect(downButtons.length).toBe(3);
@@ -159,7 +159,7 @@ describe('SectionListEditor Item Reordering', () => {
       </DialogProvider>
     );
 
-    const downButtons = screen.getAllByRole('button', { name: /Move down|Di chuyển.*xuống/i });
+    const downButtons = screen.getAllByRole('button', { name: /Move down/i });
     // Click down on the first item ('IT Operations')
     fireEvent.click(downButtons[0]);
 
@@ -176,7 +176,7 @@ describe('SectionListEditor Item Reordering', () => {
       </DialogProvider>
     );
 
-    const upButtons = screen.getAllByRole('button', { name: /Move up|Di chuyển.*lên/i });
+    const upButtons = screen.getAllByRole('button', { name: /Move up/i });
     // Click up on the second item ('Networking')
     fireEvent.click(upButtons[1]);
 

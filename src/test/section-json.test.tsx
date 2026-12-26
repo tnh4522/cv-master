@@ -146,7 +146,7 @@ describe('Section JSON Item Service & Dialog', () => {
       expect(textarea).toBeInTheDocument();
 
       // Click "Load Sample" button
-      const loadSampleBtn = screen.getByText(/Mẫu gợi ý|Load Sample/i);
+      const loadSampleBtn = screen.getByText(/Load Sample/i);
       fireEvent.click(loadSampleBtn);
 
       // Should render preview items
@@ -307,9 +307,9 @@ describe('Section JSON Item Service & Dialog', () => {
     });
 
     it('generates clean and safe export filenames', () => {
-      const basics = { name: 'Trần Ngọc Huy', title: 'Software Engineer' };
+      const basics = { name: 'Alex Morgan', title: 'Software Engineer' };
       const expFilename = formatSectionExportFilename(basics, 'experience');
-      expect(expFilename).toBe('Trần_Ngọc_Huy-experience.json');
+      expect(expFilename).toBe('Alex_Morgan-experience.json');
 
       const emptyBasics = { name: '', title: '' };
       const emptyFilename = formatSectionExportFilename(emptyBasics, 'skills');

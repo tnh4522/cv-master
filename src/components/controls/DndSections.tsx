@@ -101,7 +101,7 @@ function SortableSectionRow({
           onClick={onMoveUp}
           disabled={index === 0}
           className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-25 disabled:pointer-events-none transition-colors"
-          title={t('common.moveUp') || 'Di chuyển lên'}
+          title={t('common.moveUp') || 'Move up'}
           aria-label={`${t('common.moveUp') || 'Move up'} ${title}`}
         >
           <ChevronUp className="h-3.5 w-3.5" />
@@ -111,7 +111,7 @@ function SortableSectionRow({
           onClick={onMoveDown}
           disabled={index === total - 1}
           className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-25 disabled:pointer-events-none transition-colors"
-          title={t('common.moveDown') || 'Di chuyển xuống'}
+          title={t('common.moveDown') || 'Move down'}
           aria-label={`${t('common.moveDown') || 'Move down'} ${title}`}
         >
           <ChevronDown className="h-3.5 w-3.5" />
@@ -234,7 +234,7 @@ export default function DndSections() {
         className="w-full text-xs gap-1.5 h-8 text-muted-foreground hover:text-foreground"
       >
         <RotateCcw className="h-3.5 w-3.5" />
-        {t('controls.resetSectionOrder') || 'Khôi phục thứ tự mặc định'}
+        {t('controls.resetSectionOrder') || 'Reset Section Order'}
       </Button>
     </div>
   );

@@ -130,7 +130,7 @@ export function TranslateCvDialog({
                   Tiếng Việt
                 </div>
                 <div className="text-[11px] text-muted-foreground">
-                  Vietnamese
+                  {t('translate.vietnameseSubtitle')}
                 </div>
               </button>
 
@@ -155,7 +155,7 @@ export function TranslateCvDialog({
                   English
                 </div>
                 <div className="text-[11px] text-muted-foreground">
-                  Tiếng Anh
+                  {t('translate.englishSubtitle')}
                 </div>
               </button>
             </div>
@@ -168,9 +168,7 @@ export function TranslateCvDialog({
               {language === 'vi' ? '🇻🇳 Tiếng Việt' : '🇺🇸 English'}
             </div>
             <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-              {language === 'vi'
-                ? 'Ngôn ngữ giao diện hệ thống (nút bấm, menu) hoàn toàn độc lập và không bị thay đổi khi dịch CV. Bạn có thể đổi giao diện ở nút 🌐 trên thanh tiêu đề.'
-                : 'System display language is completely independent and will not be changed when translating the CV. You can change UI language via the 🌐 button on the header.'}
+              {t('translate.uiIndependenceDesc')}
             </p>
           </div>
 
@@ -180,8 +178,8 @@ export function TranslateCvDialog({
               <Sparkles className="h-3.5 w-3.5" />
               <span>
                 {targetLang === 'vi'
-                  ? 'AI sẽ dịch và phản hồi bằng Tiếng Việt'
-                  : 'AI will translate & respond in English'}
+                  ? t('translate.aiRespondInVi')
+                  : t('translate.aiRespondInEn')}
               </span>
             </div>
             <p className="mt-1 text-[11px] leading-relaxed">
@@ -199,9 +197,7 @@ export function TranslateCvDialog({
             disabled={isTranslating}
             onClick={handleSetLanguageOnly}
           >
-            {targetLang === 'vi'
-              ? 'Chỉ đổi ngôn ngữ CV & AI (không dịch đè nội dung)'
-              : 'Set CV & AI language only (no full translation)'}
+            {t('translate.setLanguageOnly')}
           </Button>
 
           <div className="flex gap-2">

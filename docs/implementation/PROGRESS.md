@@ -129,6 +129,6 @@
   - `analyzeResumeForRole` in AI CV Review & ATS Dashboard outputs all strengths, weaknesses, feedback, and recommendations in Vietnamese when CV language is Vietnamese.
   - Interest and Language AI writing tools align with the selected CV language.
 - Added user controls:
-  - Header button: `[🌐 Dịch CV]` opening [TranslateCvDialog.tsx](../../src/components/modals/TranslateCvDialog.tsx).
-  - Controls drawer accordion item: "Ngôn ngữ CV & AI" in [ControlsSheet.tsx](../../src/components/controls/ControlsSheet.tsx).
+  - Header button: **Translate CV** opening [TranslateCvDialog.tsx](../../src/components/modals/TranslateCvDialog.tsx).
+  - Controls drawer accordion item: **"CV & AI Language"** in [ControlsSheet.tsx](../../src/components/controls/ControlsSheet.tsx).
 - All 28 tests passing (`28/28`) across `phase2.test.tsx`, `phase3.test.tsx`, `phase4.test.tsx`, and `phase5.test.tsx`.

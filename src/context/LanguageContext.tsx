@@ -181,7 +181,7 @@ export function LanguageSwitcher() {
               }`}
             >
               <span className="mr-2">🇻🇳</span>
-              <span>Tiếng Việt (Giao diện)</span>
+              <span>Tiếng Việt</span>
             </button>
             <button
               type="button"
@@ -196,7 +196,7 @@ export function LanguageSwitcher() {
               }`}
             >
               <span className="mr-2">🇺🇸</span>
-              <span>English (Interface)</span>
+              <span>English</span>
             </button>
           </div>
         </div>
